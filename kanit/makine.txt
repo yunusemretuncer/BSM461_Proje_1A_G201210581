@@ -1,0 +1,4 @@
+Islemci: AMD Ryzen 5 7500F 6-Core Processor             
+Bilgisayar RAM (GB): 31.7
+Docker: 29.6.2 | Docker'a ayrilan CPU: 12 | Docker'a ayrilan bellek (bayt): 16631676928 | Docker Desktop | cekirdek 6.6.87.2-microsoft-standard-WSL2
+CONTAINER           REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED

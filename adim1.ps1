@@ -14,7 +14,16 @@ docker info *> $null
 if ($LASTEXITCODE -ne 0) { Write-Host "Docker calismiyor. Docker Desktop'i acin, sol altta 'Engine running' yazana kadar bekleyin, sonra tekrar calistirin." -ForegroundColor Red; exit 1 }
 
 Baslik "1/7 Kapsayicilar baslatiliyor (ilk seferde 5-15 dk imaj indirir)"
-docker compose --profile arama --profile servis up -d
+$P = @("--profile","arama","--profile","servis")
+for ($i = 1; $i -le 3; $i++) {
+  Write-Host "imaj indirme denemesi $i/3"
+  docker compose @P pull --ignore-buildable
+  if ($LASTEXITCODE -eq 0) { break }
+  Start-Sleep -Seconds 10
+}
+docker compose @P build
+docker compose @P up -d
+if ($LASTEXITCODE -ne 0) { Write-Host "Kapsayicilar baslamadi; yukaridaki hatayi Claude'a yapistirin." -ForegroundColor Red; exit 1 }
 docker compose --profile arama --profile servis ps
 
 Baslik "2/7 Dogrulama (cekirdek + Spark)"
