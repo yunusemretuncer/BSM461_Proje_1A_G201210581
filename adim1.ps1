@@ -10,6 +10,9 @@ function Baslik($t) { Write-Host "`n===== $t =====" -ForegroundColor Cyan }
 function Araclar($komut) { docker compose exec -T araclar sh -c "$komut" }
 function Spark($komut)   { docker compose exec -T spark bash -c "$komut" }
 
+docker info *> $null
+if ($LASTEXITCODE -ne 0) { Write-Host "Docker calismiyor. Docker Desktop'i acin, sol altta 'Engine running' yazana kadar bekleyin, sonra tekrar calistirin." -ForegroundColor Red; exit 1 }
+
 Baslik "1/7 Kapsayicilar baslatiliyor (ilk seferde 5-15 dk imaj indirir)"
 docker compose --profile arama --profile servis up -d
 docker compose --profile arama --profile servis ps
