@@ -35,13 +35,16 @@ if a.adim == "ekle":
     n_once = once.count()
     yeni_ham = spark.read.schema(o.SEMA).json(f"{o.KOK}ham/haber_yeni/")
     yeni, kar = o.temizle(yeni_ham)
-    yeni.write.format("delta").mode("append").save(o.TABLO)          # tek commit: ya hepsi ya hiçbiri
-    kar.write.format("delta").mode("append").save(o.KARANTINA)
+    # replaceWhere: o günün bölümünü atomik olarak DEĞİŞTİRİR → komut iki kez çalışsa da gün iki kez eklenmez
+    # (ilk denemede append kullanmıştık; betik hata verip yeniden çalışınca veri ikiye katlanacaktı — H3 idempotentlik)
+    gunler = [r[0] for r in yeni.select(F.date_format("tarih", "yyyy-MM-dd")).distinct().collect()]
+    kosul = " OR ".join(f"tarih = '{g}'" for g in gunler)
+    yeni.write.format("delta").mode("overwrite").option("replaceWhere", kosul).save(o.TABLO)
     v_sonra = gecmis(o.TABLO).agg(F.max("version")).first()[0]
     n_sonra = spark.read.format("delta").load(o.TABLO).count()
     n_eski = spark.read.format("delta").option("versionAsOf", v_once).load(o.TABLO).count()
     tarihler = [r[0] for r in spark.read.format("delta").load(o.TABLO)
-                .select(F.date_format("tarih", "yyyy-MM-dd")).distinct().orderBy(1).collect()]
+                .select(F.date_format("tarih", "yyyy-MM-dd").alias("t")).distinct().orderBy("t").collect()]
     with open(os.path.join(o.KANIT, "delta-gecmis.txt"), "w", encoding="utf-8") as f:
         f.write("DESCRIBE HISTORY delta.`s3a://tablolar/haber`\n")
         for r in gecmis(o.TABLO).orderBy("version").collect():
@@ -53,7 +56,7 @@ if a.adim == "ekle":
         f.write(f"tablodaki tarihler: {tarihler[0]} … {tarihler[-1]} ({len(tarihler)} gün)\n")
     print(open(os.path.join(o.KANIT, "delta-gecmis.txt"), encoding="utf-8").read())
     o.olcum_yaz([
-        ("Z7", "Delta sürüm (eklemeden önce → sonra)", f"{v_once} → {v_sonra}", "sürüm", 1, "append = tek commit"),
+        ("Z7", "Delta sürüm (eklemeden önce → sonra)", f"{v_once} → {v_sonra}", "sürüm", 1, "replaceWhere ile o günün bölümü = tek commit"),
         ("Z7", "satır (önce → sonra)", f"{n_once} → {n_sonra}", "satır", 1, "yeni gün: 2026-12-01"),
         ("Z7", "versionAsOf ile eski sürüm satırı", n_eski, "satır", 1, f"versionAsOf={v_once}"),
     ])

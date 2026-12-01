@@ -1,0 +1,42 @@
+zaman,bilesen,olcum,deger,birim,tekrar,not
+2026-12-01T15:43:10,Z1/Z2,ham JSON satır sayısı,3000000,satır,1,"s3://ham/haber, 14 gün"
+2026-12-01T15:43:10,Z1/Z2,ham JSON toplam boyut,981438132,bayt,1,14 dosya
+2026-12-01T15:43:10,Z1,olay başına ortalama boyut (JSON),327.1,bayt/olay,1,toplam bayt ÷ satır
+2026-12-01T15:43:10,Z4,ham dosya sayısı / ortalama dosya boyutu,14 / 66.9,adet / MiB,1,üretici her gün için tek dosya yazar
+2026-12-01T15:43:34,Z10,ham satır (metin),3000000,satır,1,
+2026-12-01T15:43:34,Z10,eksik alan: olay_zamani,0,satır,1,anahtar hiç yok
+2026-12-01T15:43:34,Z10,boş değer: olay_zamani,0,satır,1,"anahtar var, değer null"
+2026-12-01T15:43:34,Z10,eksik alan: haber_id,631,satır,1,anahtar hiç yok
+2026-12-01T15:43:34,Z10,boş değer: haber_id,599,satır,1,"anahtar var, değer null"
+2026-12-01T15:43:34,Z10,eksik alan: kaynak,637,satır,1,anahtar hiç yok
+2026-12-01T15:43:34,Z10,boş değer: kaynak,594,satır,1,"anahtar var, değer null"
+2026-12-01T15:43:34,Z10,eksik alan: kategori,634,satır,1,anahtar hiç yok
+2026-12-01T15:43:34,Z10,boş değer: kategori,615,satır,1,"anahtar var, değer null"
+2026-12-01T15:43:34,Z10,eksik alan: baslik,564,satır,1,anahtar hiç yok
+2026-12-01T15:43:34,Z10,boş değer: baslik,598,satır,1,"anahtar var, değer null"
+2026-12-01T15:43:34,Z10,eksik alan: metin,621,satır,1,anahtar hiç yok
+2026-12-01T15:43:34,Z10,boş değer: metin,590,satır,1,"anahtar var, değer null"
+2026-12-01T15:43:34,Z10,birebir tekrar eden satır,5985,satır,1,dropDuplicates(tüm alanlar) ile atılan
+2026-12-01T15:43:34,Z10,haber_id tekrarı,5980,satır,1,aynı haber_id ikinci+ kez
+2026-12-01T15:43:34,Z10,karantinaya giden (zorunlu alan boş),4858,satır,1,"zorunlu: olay_zamani,haber_id,kaynak,kategori,baslik"
+2026-12-01T15:43:34,Z10,temiz satır,2989157,satır,1,tekrarsız ve zorunlu alanları dolu
+2026-12-01T15:43:37,Z2,sorgu süresi JSON,1.1243333333333332,s,3,"tek tek: [1.287, 1.079, 1.007]"
+2026-12-01T15:43:46,Z2,Parquet snappy boyut,122424585,bayt,1,14 dosya · JSON'un %12.5'i
+2026-12-01T15:43:46,Z2,Parquet snappy yazma süresi,7.574,s,1,"3 M satır, tarih'e göre bölümlü"
+2026-12-01T15:43:46,Z2,sorgu süresi Parquet snappy,0.26666666666666666,s,3,"tek tek: [0.522, 0.127, 0.151]"
+2026-12-01T15:43:46,Z4,Parquet snappy dosya sayısı / ort. boyut,14 / 8.34,adet / MiB,1,
+2026-12-01T15:43:52,Z2,Parquet zstd boyut,71547888,bayt,1,14 dosya · JSON'un %7.3'i
+2026-12-01T15:43:52,Z2,Parquet zstd yazma süresi,5.538,s,1,"3 M satır, tarih'e göre bölümlü"
+2026-12-01T15:43:52,Z2,sorgu süresi Parquet zstd,0.163,s,3,"tek tek: [0.176, 0.17, 0.143]"
+2026-12-01T15:43:52,Z4,Parquet zstd dosya sayısı / ort. boyut,14 / 4.87,adet / MiB,1,
+2026-12-01T15:43:58,Z2,Parquet gzip boyut,61872818,bayt,1,14 dosya · JSON'un %6.3'i
+2026-12-01T15:43:58,Z2,Parquet gzip yazma süresi,5.493,s,1,"3 M satır, tarih'e göre bölümlü"
+2026-12-01T15:43:58,Z2,sorgu süresi Parquet gzip,0.12733333333333333,s,3,"tek tek: [0.141, 0.123, 0.118]"
+2026-12-01T15:43:58,Z4,Parquet gzip dosya sayısı / ort. boyut,14 / 4.21,adet / MiB,1,
+2026-12-01T15:44:43,Z5,temizle + Delta'ya yaz süresi,24.69,s,1,3 M ham satır → tablolar/haber + karantina
+2026-12-01T15:44:51,Z5,toplu iş toplam süresi (performans deneyi hariç),34.5,s,1,oku+temizle+Delta+T1+T2+CSV
+2026-12-01T15:45:52,Z7,atomiklik deneyi başlangıç satırı (Delta / Parquet),3203108 / 3203108,satır,1,
+2026-12-01T15:46:27,Z7,öldürmeden sonra Delta satırı,3203108,satır,1,son sürüm v0 (WRITE)
+2026-12-01T15:46:27,Z7,öldürmeden sonra çıplak Parquet,okunamadı,,1,"_SUCCESS=False, 33 dosya; AnalysisException"
+2026-12-01T15:47:00,Z7,öldürmeden sonra Delta satırı,3203108,satır,1,son sürüm v0 (WRITE)
+2026-12-01T15:47:00,Z7,öldürmeden sonra çıplak Parquet,okunamadı,,1,"_SUCCESS=False, 33 dosya; AnalysisException"

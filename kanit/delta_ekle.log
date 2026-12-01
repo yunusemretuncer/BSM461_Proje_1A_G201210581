@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/kit/is/delta_deney.py", line 44, in <module>
+    .select(F.date_format("tarih", "yyyy-MM-dd")).distinct().orderBy(1).collect()]
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 2742, in sort
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 2779, in _sort_cols
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 2779, in <listcomp>
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/column.py", line 65, in _to_java_column
+pyspark.errors.exceptions.base.PySparkTypeError: [NOT_COLUMN_OR_STR] Argument `col` should be a Column or str, got int.

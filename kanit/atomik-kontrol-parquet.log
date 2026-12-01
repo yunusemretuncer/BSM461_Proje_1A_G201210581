@@ -1,0 +1,4 @@
+Delta: okunabildi, 3,203,108 satır; sürümler: v0 WRITE
+Parquet: OKUNAMADI — AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.; _SUCCESS: False; dosya: 33
+  OLCUM Z7 | öldürmeden sonra Delta satırı | 3203108 | satır | 1 | son sürüm v0 (WRITE)
+  OLCUM Z7 | öldürmeden sonra çıplak Parquet | okunamadı |  | 1 | _SUCCESS=False, 33 dosya; AnalysisException

@@ -1,0 +1,98 @@
+=== JSON ===
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan json  (1)
+
+
+(1) Scan json 
+Output [3]: [kaynak#288, kategori#289, tarih#292]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/haber]
+PushedFilters: [IsNotNull(kategori), EqualTo(kategori,ekonomi)]
+ReadSchema: struct<kaynak:string,kategori:string>
+
+(2) Filter
+Input [3]: [kaynak#288, kategori#289, tarih#292]
+Condition : (isnotnull(kategori#289) AND (kategori#289 = ekonomi))
+
+(3) Project
+Output [1]: [kaynak#288]
+Input [3]: [kaynak#288, kategori#289, tarih#292]
+
+(4) HashAggregate
+Input [1]: [kaynak#288]
+Keys [1]: [kaynak#288]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#596L]
+Results [2]: [kaynak#288, count#597L]
+
+(5) Exchange
+Input [2]: [kaynak#288, count#597L]
+Arguments: hashpartitioning(kaynak#288, 8), ENSURE_REQUIREMENTS, [plan_id=1802]
+
+(6) HashAggregate
+Input [2]: [kaynak#288, count#597L]
+Keys [1]: [kaynak#288]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#592L]
+Results [2]: [kaynak#288, count(1)#592L AS count#593L]
+
+(7) AdaptiveSparkPlan
+Output [2]: [kaynak#288, count#593L]
+Arguments: isFinalPlan=false
+
+
+
+=== Parquet (snappy) ===
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [kaynak#600, kategori#601, tarih#604]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/bicim/snappy]
+PushedFilters: [IsNotNull(kategori), EqualTo(kategori,ekonomi)]
+ReadSchema: struct<kaynak:string,kategori:string>
+
+(2) Filter
+Input [3]: [kaynak#600, kategori#601, tarih#604]
+Condition : (isnotnull(kategori#601) AND (kategori#601 = ekonomi))
+
+(3) Project
+Output [1]: [kaynak#600]
+Input [3]: [kaynak#600, kategori#601, tarih#604]
+
+(4) HashAggregate
+Input [1]: [kaynak#600]
+Keys [1]: [kaynak#600]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#624L]
+Results [2]: [kaynak#600, count#625L]
+
+(5) Exchange
+Input [2]: [kaynak#600, count#625L]
+Arguments: hashpartitioning(kaynak#600, 8), ENSURE_REQUIREMENTS, [plan_id=1819]
+
+(6) HashAggregate
+Input [2]: [kaynak#600, count#625L]
+Keys [1]: [kaynak#600]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#620L]
+Results [2]: [kaynak#600, count(1)#620L AS count#621L]
+
+(7) AdaptiveSparkPlan
+Output [2]: [kaynak#600, count#621L]
+Arguments: isFinalPlan=false
+

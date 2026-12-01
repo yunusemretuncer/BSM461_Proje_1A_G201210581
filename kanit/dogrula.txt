@@ -1,8 +1,8 @@
 
   ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
-  ❌  S3     · kovalar ve yaz → oku                  eksik kova: ham, islenmis, tablolar (docker compose up s3-kur)
+  ✅  S3     · kovalar ve yaz → oku                  kovalar: ham, islenmis, tablolar · yaz/oku çalışıyor
   ✅  DuckDB · s3:// üzerinden Parquet               DuckDB s3:// üzerinden Parquet yazdı ve okudu (1 satır)
   ✅  Elasticsearch (yalnızca --profile arama ile)   küme durumu: green
   ✅  MongoDB (yalnızca --profile servis ile)        MongoDB 7.0.48
 
-  🔴 Eksik var — README.md 'Sık karşılaşılan sorunlar' bölümüne bakın.
+  🎉 Çekirdek kit çalışıyor.

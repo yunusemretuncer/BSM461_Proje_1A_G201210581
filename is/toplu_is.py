@@ -97,7 +97,10 @@ if a.perf:
     TEKRAR = 3
     def calistir(df):
         df.write.format("noop").mode("overwrite").save()
-    olaylar.cache().count()          # okumayı ölçümden çıkar: yalnızca join + shuffle karşılaştırılsın
+    # okumayı ölçümden çıkar: yalnızca join + shuffle karşılaştırılsın. Tüm tabloyu cache() etmek 1 GB
+    # sürücü belleğinde OutOfMemoryError verdi (kanit/toplu_is.log) → T1'in kullandığı iki sütun yeter.
+    olaylar = olaylar.select("kaynak", "kategori").cache()
+    olaylar.count()
 
     def deney(etiket, ayarlar):
         for k, v in ayarlar.items():

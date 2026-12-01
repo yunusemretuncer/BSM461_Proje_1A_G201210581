@@ -1,0 +1,15 @@
+
+[parquet] yazma basladiktan 8 sn sonra kill -9:
+2026-12-01T15:46:12Z kill -9 3010: bash -c spark-submit is/delta_deney.py --adim yaz --hedef parquet > /kit/kanit/atomik-yaz-parquet.log 2>&1 
+2026-12-01T15:46:12Z kill -9 3016: /opt/java/openjdk/bin/java -cp /opt/spark/conf/:/opt/spark/jars/* -Xmx1g -XX:+IgnoreUnrecognizedVMOptions --add-opens=ja
+2026-12-01 15:46:27
+Delta: okunabildi, 3,203,108 satır; sürümler: v0 WRITE
+Parquet: OKUNAMADI — AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.; _SUCCESS: False; dosya: 33
+
+[delta] yazma basladiktan 8 sn sonra kill -9:
+2026-12-01T15:46:45Z kill -9 3888: bash -c spark-submit is/delta_deney.py --adim yaz --hedef delta > /kit/kanit/atomik-yaz-delta.log 2>&1 
+2026-12-01T15:46:45Z kill -9 3894: /opt/java/openjdk/bin/java -cp /opt/spark/conf/:/opt/spark/jars/* -Xmx1g -XX:+IgnoreUnrecognizedVMOptions --add-opens=ja
+2026-12-01 15:47:00
+Delta: okunabildi, 3,203,108 satır; sürümler: v0 WRITE
+Parquet: OKUNAMADI — AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.; _SUCCESS: False; dosya: 33
+

@@ -5,86 +5,96 @@
 
 Bütün sayılar kanit/olcumler.csv'ye ve ekrana yazılır. Her süre ölçümü 3 kez tekrarlanır.
 """
-import json, os
+import argparse, json, os
+from pyspark import StorageLevel
 from pyspark.sql import SparkSession, functions as F
 from haber_ortak import (KOK, HAM, ALANLAR, ZORUNLU, ham_oku, temizle, sure, olcum_yaz, dizin_ozeti,
                          plan_metni, KANIT, csv_yaz)
 
 TEKRAR = 3
+ap = argparse.ArgumentParser()
+ap.add_argument("--bolum", default="hepsi", choices=["hepsi", "z3"])
+bolum = ap.parse_args().bolum
 spark = SparkSession.builder.appName("olcum-depolama").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 
-# ── 1. Ham veri: JSON satırları ────────────────────────────────────────────
 ham = ham_oku(spark)
-satir = ham.count()
-dosya, bayt = dizin_ozeti(spark, HAM)
-olcum_yaz([
-    ("Z1/Z2", "ham JSON satır sayısı", satir, "satır", 1, "s3://ham/haber, 14 gün"),
-    ("Z1/Z2", "ham JSON toplam boyut", bayt, "bayt", 1, f"{dosya} dosya"),
-    ("Z1", "olay başına ortalama boyut (JSON)", round(bayt / satir, 1), "bayt/olay", 1, "toplam bayt ÷ satır"),
-    ("Z4", "ham dosya sayısı / ortalama dosya boyutu", f"{dosya} / {round(bayt / max(dosya, 1) / 2**20, 1)}",
-     "adet / MiB", 1, "üretici her gün için tek dosya yazar"),
-])
-
-# ── 2. Kirli veri (Z10): ham metin üzerinde — eksik alan mı, boş değer mi? ──
-metin = spark.read.text(HAM)
-satirlar = [("Z10", "ham satır (metin)", metin.count(), "satır", 1, "")]
-for a in ALANLAR:
-    yok = metin.filter(~F.col("value").contains(f'"{a}":')).count()
-    bos = metin.filter(F.col("value").contains(f'"{a}": null')).count()
-    satirlar.append(("Z10", f"eksik alan: {a}", yok, "satır", 1, "anahtar hiç yok"))
-    satirlar.append(("Z10", f"boş değer: {a}", bos, "satır", 1, "anahtar var, değer null"))
-birebir_tekrar = satir - ham.dropDuplicates(ALANLAR).count()
-id_tekrar = ham.filter(F.col("haber_id").isNotNull()).groupBy("haber_id").count().filter("count > 1") \
-               .agg(F.coalesce(F.sum(F.col("count") - 1), F.lit(0))).first()[0]
 temiz, karantina = temizle(ham)
-n_temiz, n_kar = temiz.count(), karantina.count()
-satirlar += [
-    ("Z10", "birebir tekrar eden satır", birebir_tekrar, "satır", 1, "dropDuplicates(tüm alanlar) ile atılan"),
-    ("Z10", "haber_id tekrarı", id_tekrar, "satır", 1, "aynı haber_id ikinci+ kez"),
-    ("Z10", "karantinaya giden (zorunlu alan boş)", n_kar, "satır", 1, "zorunlu: " + ",".join(ZORUNLU)),
-    ("Z10", "temiz satır", n_temiz, "satır", 1, "tekrarsız ve zorunlu alanları dolu"),
-]
-olcum_yaz(satirlar)
-
-# ── 3. Dosya biçimi (Z2): JSON ↔ Parquet, üç kodek ───────────────────────────
-# Aynı sorgu: "ekonomi kategorisinde kaynak başına haber sayısı" — 6 sütundan 2'si, seçici bir filtre.
-def sorgu(df):
-    return df.filter(F.col("kategori") == "ekonomi").groupBy("kaynak").count()
-
-def calistir(df):
-    sorgu(df).write.format("noop").mode("overwrite").save()   # bütün sonucu üretir, hiçbir yere yazmaz
-
-json_df = spark.read.schema(ham.schema).json(HAM)
-s = sure(lambda: calistir(json_df), TEKRAR)
-olcum_yaz([("Z2", "sorgu süresi JSON", sum(s) / len(s), "s", TEKRAR, f"tek tek: {s}")])
-
-# Temizlenmemiş ham satırları yazıyoruz ki iki biçim AYNI veriyi tutsun.
-yazilacak = ham.withColumn("tarih", F.to_date(F.to_timestamp("olay_zamani")))
-for kodek in ["snappy", "zstd", "gzip"]:
-    hedef = f"{KOK}islenmis/bicim/{kodek}/"
-    w = sure(lambda: yazilacak.write.mode("overwrite").option("compression", kodek)
-                               .partitionBy("tarih").parquet(hedef), 1)
-    adet, boyut = dizin_ozeti(spark, hedef)
-    pq = spark.read.parquet(hedef)
-    s = sure(lambda: calistir(pq), TEKRAR)
+if bolum == "hepsi":
+    # ── 1. Ham veri: JSON satırları ────────────────────────────────────────────
+    ham = ham_oku(spark)
+    satir = ham.count()
+    dosya, bayt = dizin_ozeti(spark, HAM)
     olcum_yaz([
-        ("Z2", f"Parquet {kodek} boyut", boyut, "bayt", 1, f"{adet} dosya · JSON'un %{100*boyut/bayt:.1f}'i"),
-        ("Z2", f"Parquet {kodek} yazma süresi", w[0], "s", 1, "3 M satır, tarih'e göre bölümlü"),
-        ("Z2", f"sorgu süresi Parquet {kodek}", sum(s) / len(s), "s", TEKRAR, f"tek tek: {s}"),
-        ("Z4", f"Parquet {kodek} dosya sayısı / ort. boyut", f"{adet} / {round(boyut/max(adet,1)/2**20, 2)}",
-         "adet / MiB", 1, ""),
+        ("Z1/Z2", "ham JSON satır sayısı", satir, "satır", 1, "s3://ham/haber, 14 gün"),
+        ("Z1/Z2", "ham JSON toplam boyut", bayt, "bayt", 1, f"{dosya} dosya"),
+        ("Z1", "olay başına ortalama boyut (JSON)", round(bayt / satir, 1), "bayt/olay", 1, "toplam bayt ÷ satır"),
+        ("Z4", "ham dosya sayısı / ortalama dosya boyutu", f"{dosya} / {round(bayt / max(dosya, 1) / 2**20, 1)}",
+         "adet / MiB", 1, "üretici her gün için tek dosya yazar"),
     ])
 
-# Pushdown kanıtı (Z2): JSON ve Parquet planlarındaki PushedFilters / ReadSchema
-with open(os.path.join(KANIT, "explain-bicim.txt"), "w", encoding="utf-8") as f:
-    f.write("=== JSON ===\n" + plan_metni(sorgu(json_df)) + "\n\n=== Parquet (snappy) ===\n"
-            + plan_metni(sorgu(spark.read.parquet(f"{KOK}islenmis/bicim/snappy/"))))
+    # ── 2. Kirli veri (Z10): ham metin üzerinde — eksik alan mı, boş değer mi? ──
+    metin = spark.read.text(HAM)
+    satirlar = [("Z10", "ham satır (metin)", metin.count(), "satır", 1, "")]
+    for a in ALANLAR:
+        yok = metin.filter(~F.col("value").contains(f'"{a}":')).count()
+        bos = metin.filter(F.col("value").contains(f'"{a}": null')).count()
+        satirlar.append(("Z10", f"eksik alan: {a}", yok, "satır", 1, "anahtar hiç yok"))
+        satirlar.append(("Z10", f"boş değer: {a}", bos, "satır", 1, "anahtar var, değer null"))
+    birebir_tekrar = satir - ham.dropDuplicates(ALANLAR).count()
+    id_tekrar = ham.filter(F.col("haber_id").isNotNull()).groupBy("haber_id").count().filter("count > 1") \
+                   .agg(F.coalesce(F.sum(F.col("count") - 1), F.lit(0))).first()[0]
+    temiz, karantina = temizle(ham)
+    n_temiz, n_kar = temiz.count(), karantina.count()
+    satirlar += [
+        ("Z10", "birebir tekrar eden satır", birebir_tekrar, "satır", 1, "dropDuplicates(tüm alanlar) ile atılan"),
+        ("Z10", "haber_id tekrarı", id_tekrar, "satır", 1, "aynı haber_id ikinci+ kez"),
+        ("Z10", "karantinaya giden (zorunlu alan boş)", n_kar, "satır", 1, "zorunlu: " + ",".join(ZORUNLU)),
+        ("Z10", "temiz satır", n_temiz, "satır", 1, "tekrarsız ve zorunlu alanları dolu"),
+    ]
+    olcum_yaz(satirlar)
+
+    # ── 3. Dosya biçimi (Z2): JSON ↔ Parquet, üç kodek ───────────────────────────
+    # Aynı sorgu: "ekonomi kategorisinde kaynak başına haber sayısı" — 6 sütundan 2'si, seçici bir filtre.
+    def sorgu(df):
+        return df.filter(F.col("kategori") == "ekonomi").groupBy("kaynak").count()
+
+    def calistir(df):
+        sorgu(df).write.format("noop").mode("overwrite").save()   # bütün sonucu üretir, hiçbir yere yazmaz
+
+    json_df = spark.read.schema(ham.schema).json(HAM)
+    s = sure(lambda: calistir(json_df), TEKRAR)
+    olcum_yaz([("Z2", "sorgu süresi JSON", sum(s) / len(s), "s", TEKRAR, f"tek tek: {s}")])
+
+    # Temizlenmemiş ham satırları yazıyoruz ki iki biçim AYNI veriyi tutsun.
+    yazilacak = ham.withColumn("tarih", F.to_date(F.to_timestamp("olay_zamani")))
+    for kodek in ["snappy", "zstd", "gzip"]:
+        hedef = f"{KOK}islenmis/bicim/{kodek}/"
+        w = sure(lambda: yazilacak.write.mode("overwrite").option("compression", kodek)
+                                   .partitionBy("tarih").parquet(hedef), 1)
+        adet, boyut = dizin_ozeti(spark, hedef)
+        pq = spark.read.parquet(hedef)
+        s = sure(lambda: calistir(pq), TEKRAR)
+        olcum_yaz([
+            ("Z2", f"Parquet {kodek} boyut", boyut, "bayt", 1, f"{adet} dosya · JSON'un %{100*boyut/bayt:.1f}'i"),
+            ("Z2", f"Parquet {kodek} yazma süresi", w[0], "s", 1, "3 M satır, tarih'e göre bölümlü"),
+            ("Z2", f"sorgu süresi Parquet {kodek}", sum(s) / len(s), "s", TEKRAR, f"tek tek: {s}"),
+            ("Z4", f"Parquet {kodek} dosya sayısı / ort. boyut", f"{adet} / {round(boyut/max(adet,1)/2**20, 2)}",
+             "adet / MiB", 1, ""),
+        ])
+
+    # Pushdown kanıtı (Z2): JSON ve Parquet planlarındaki PushedFilters / ReadSchema
+    with open(os.path.join(KANIT, "explain-bicim.txt"), "w", encoding="utf-8") as f:
+        f.write("=== JSON ===\n" + plan_metni(sorgu(json_df)) + "\n\n=== Parquet (snappy) ===\n"
+                + plan_metni(sorgu(spark.read.parquet(f"{KOK}islenmis/bicim/snappy/"))))
+
 
 # ── 4. Bölüm anahtarı ve sıcak nokta (Z3) ──────────────────────────────────
 # Spark'ın hashpartitioning'i gibi: bölüm = pmod(murmur3(anahtar), 8). En dolu bölüm ÷ ortalama.
 BOLUM = 8
-t = temiz.cache()
+# 1 GB sürücü belleğinde temiz.cache() OutOfMemoryError verdi (kanit/olcum_depolama.log) → yalnızca
+# anahtar sütunları, diske.
+t = temiz.select("kaynak", "kategori", "konu", "tarih", "haber_id").persist(StorageLevel.DISK_ONLY)
 toplam = t.count()
 
 def denge(ad, kol):
