@@ -1,4 +1,11 @@
 Islemci: AMD Ryzen 5 7500F 6-Core Processor             
 Bilgisayar RAM (GB): 31.7
 Docker: 29.6.2 | Docker'a ayrilan CPU: 12 | Docker'a ayrilan bellek (bayt): 16631676928 | Docker Desktop | cekirdek 6.6.87.2-microsoft-standard-WSL2
-CONTAINER           REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+CONTAINER           REPOSITORY                                      TAG                                     PLATFORM            IMAGE ID            SIZE                CREATED
+bsm461-araclar      bsm461-araclar                                  2                                       linux/amd64         a3b7cdd03a9f        192MB               10 minutes ago
+bsm461-es           docker.elastic.co/elasticsearch/elasticsearch   8.15.3                                  linux/amd64         01c1732062b4        672MB               2 years ago
+bsm461-kafka        apache/kafka                                    4.0.0                                   linux/amd64         3f7b939115cd        230MB               20 months ago
+bsm461-mongo        mongo                                           7.0                                     linux/amd64         41e8195b2791        301MB               11 days ago
+bsm461-s3           chrislusf/seaweedfs                             4.48                                    linux/amd64         4e61d15fd359        194MB               2 months ago
+bsm461-s3-kur       bsm461-araclar                                  2                                       linux/amd64         a3b7cdd03a9f        192MB               10 minutes ago
+bsm461-spark        apache/spark                                    3.5.3-scala2.12-java17-python3-ubuntu   linux/amd64         a1f2c9dcecb3        657MB               2 years ago

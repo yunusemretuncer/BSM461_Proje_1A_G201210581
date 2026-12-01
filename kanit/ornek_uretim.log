@@ -1,0 +1,4 @@
+→ Kafka 'haberler' · acks=all · idempotent=açık
+→ Kafka 'haberler' konusuna saniyede ~5 olay · geç oranı 0.15 (en fazla 2 dk) · Ctrl+C ile dur
+%4|1796139000.233|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+✓ toplam 50 olay

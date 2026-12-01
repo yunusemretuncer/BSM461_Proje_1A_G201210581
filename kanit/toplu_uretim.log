@@ -1,0 +1,18 @@
+baslangic=2026-12-01T15:30:12Z
+  s3://ham/boyut/haber/kaynaklar.csv  (6 satır · boyut tablosu)
+  s3://ham/haber/tarih=2026-11-17/parca-4ad85805.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-18/parca-dcb09ab2.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-19/parca-1f5025c1.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-20/parca-1a9c6e9e.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-21/parca-898876bc.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-22/parca-141a4b23.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-23/parca-5de4fcce.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-24/parca-5db2024a.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-25/parca-f0a7c599.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-26/parca-e3d57e67.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-27/parca-7cf48856.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-28/parca-1bbcfbb5.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-29/parca-1e0876c2.jsonl  (214.285 olay)
+  s3://ham/haber/tarih=2026-11-30/parca-6e1ad9fc.jsonl  (214.295 olay)
+✓ toplam 3.000.000 satır S3'e yazıldı (içinde 5.985 tekrar) · grup G201210581
+bitis=2026-12-01T15:31:11Z
