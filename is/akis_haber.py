@@ -31,10 +31,13 @@ ap.add_argument("--sure", type=int, default=0, help="kaç saniye sonra kendiliğ
 ap.add_argument("--watermark", default="150 seconds")
 ap.add_argument("--esik", type=int, default=5400)
 ap.add_argument("--tetik", default="2 seconds")
+ap.add_argument("--ckpt", default="s3", choices=["s3", "yerel"],
+                help="checkpoint yeri: s3 (kalıcı, nesne deposu) ya da yerel (kapsayıcının diski)")
 a = ap.parse_args()
 
 TEST = os.environ.get("BSM_TEST")          # yerel deneme: Kafka yerine dosya kaynağı, Mongo yerine dosya
-CKPT = f"{KOK}islenmis/_checkpoint/akis-{a.deney}"
+CKPT = (f"{KOK}islenmis/_checkpoint/akis-{a.deney}" if a.ckpt == "s3"
+        else f"file:///tmp/ckpt/akis-{a.deney}")
 spark = SparkSession.builder.appName(f"akis-{a.deney}").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 spark.conf.set("spark.sql.streaming.metricsEnabled", "true")
@@ -155,7 +158,7 @@ sorgular = {
            .option("checkpointLocation", f"{CKPT}/w30").trigger(processingTime=a.tetik).start(),
 }
 open(os.path.join(KANIT, ".akis_hazir"), "w").write(a.deney)
-print(f"AKIŞ BAŞLADI deney={a.deney} konu={a.konu} watermark={a.watermark} eşik={a.esik}", flush=True)
+print(f"AKIŞ BAŞLADI deney={a.deney} konu={a.konu} watermark={a.watermark} eşik={a.esik} checkpoint={CKPT}", flush=True)
 
 # ── 4. İlerleme kaydı: her sorgunun yığın süreleri ve watermark'ın attığı satırlar ──
 ilerleme = open(os.path.join(KANIT, f"akis-ilerleme-{a.deney}.jsonl"), "a", encoding="utf-8")
@@ -173,6 +176,8 @@ try:
                 ilerleme.write(json.dumps({
                     "sorgu": ad, "yigin": p["batchId"], "zaman": p["timestamp"],
                     "girdi": p["numInputRows"], "sure_ms": p["durationMs"].get("triggerExecution"),
+                    "sure_detay": {k: v for k, v in p["durationMs"].items() if k != "triggerExecution"},
+                    "girdi_hizi": p.get("inputRowsPerSecond"), "islem_hizi": p.get("processedRowsPerSecond"),
                     "watermark": p.get("eventTime", {}).get("watermark"),
                     "watermark_atilan": sum(o.get("numRowsDroppedByWatermark", 0) for o in durum),
                     "durum_satir": sum(o.get("numRowsTotal", 0) for o in durum),

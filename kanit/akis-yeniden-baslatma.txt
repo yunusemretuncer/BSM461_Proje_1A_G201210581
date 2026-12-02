@@ -1,0 +1,4 @@
+﻿[yeniden baslatma] uretici calisirken akis isi kill -9 ile olduruldu:
+2026-12-02T16:09:28Z kill -9 18970: bash -c spark-submit is/akis_haber.py --deney r --konu haberler-r --sure 0 > /kit/kanit/akis-is-r-1.log 2>&1 
+2026-12-02T16:09:28Z kill -9 18976: /opt/java/openjdk/bin/java -cp /opt/spark/conf/:/opt/spark/jars/* -Xmx1g -XX:+IgnoreUnrecognizedVMOptions --add-opens=ja
+2026-12-02T19:09:48.8584901+03:00 is yeniden baslatildi (ayni checkpoint: s3a://islenmis/_checkpoint/akis-r)

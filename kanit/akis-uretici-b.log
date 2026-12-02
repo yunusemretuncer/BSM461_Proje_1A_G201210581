@@ -1,0 +1,26 @@
+→ Kafka 'haberler-b' · acks=all · idempotent=açık
+→ Kafka 'haberler-b' konusuna saniyede ~120 olay · geç oranı 0.3 (en fazla 2 dk) · Ctrl+C ile dur
+  1.200 olay gönderildi
+  2.400 olay gönderildi
+  3.600 olay gönderildi
+  4.800 olay gönderildi
+  6.000 olay gönderildi
+  7.200 olay gönderildi
+  8.400 olay gönderildi
+  9.600 olay gönderildi
+  10.800 olay gönderildi
+  12.000 olay gönderildi
+  13.200 olay gönderildi
+  14.400 olay gönderildi
+  15.600 olay gönderildi
+  16.800 olay gönderildi
+  18.000 olay gönderildi
+  19.200 olay gönderildi
+  20.400 olay gönderildi
+  21.600 olay gönderildi
+  22.800 olay gönderildi
+  24.000 olay gönderildi
+  25.200 olay gönderildi
+  26.400 olay gönderildi
+  27.600 olay gönderildi
+✓ toplam 28.800 olay

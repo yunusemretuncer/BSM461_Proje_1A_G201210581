@@ -1,0 +1,46 @@
+100,000 haber okundu (2026-11-30)
+  haber_std: 100,000 belge, 4.8 s, 12.4 MiB
+  haber_tr: 100,000 belge, 3.8 s, 12.2 MiB
+  haber_tr_kat: 100,000 belge, 3.7 s, 12.2 MiB
+SORGU                   |     haber_std |      haber_tr |  haber_tr_kat | analizör çıktısı (std → tr → tr_kat)
+ihracat                 |             0 |        10,357 |        10,357 | ihracat  →  ihracat  →  ihracat
+ihracatımızdan          |         3,137 |        10,357 |        10,357 | ihracatımızdan  →  ihracat  →  ihracat
+enflasyonlarından       |             0 |         6,222 |         6,222 | enflasyonlarından  →  enflasyon  →  enflasyon
+depremlerden            |         3,174 |         6,363 |         6,363 | depremlerden  →  deprem  →  deprem
+seçimlerin              |         4,361 |         4,361 |         4,361 | seçimlerin  →  seç  →  sec
+üniversitelerimizin     |             0 |        10,303 |        10,303 | üniversitelerimizin  →  üniversite  →  universite
+hastanelerde            |             0 |        15,875 |        15,875 | hastanelerde  →  hastane  →  hastane
+aşıların                |         6,891 |         9,957 |         9,957 | aşıların  →  aş  →  as
+yapay zeka              |             0 |             0 |         3,309 | yapay zeka  →  yapay zeka  →  yapay zeka
+yapay zekâ              |             0 |         3,309 |         3,309 | yapay zekâ  →  yapay zekâ  →  yapay zeka
+
+haber_tr 'ihracatımızdan' ilk 200 sonucun 200'ü metninde 'ihracat' geçiyor (kesinlik denetimi)
+
+TOPLAMA (haber_tr, 74 ms): kaynak başına haber ve en sık konusu
+  ajans-kuzey      47,135   en sık konu: hastane (4,665)
+  ajans-guney      19,949   en sık konu: hastane (1,986)
+  gazete-merkez    12,298   en sık konu: hastane (1,159)
+  portal-hizli      8,654   en sık konu: hastane (848)
+  yerel-haber       6,586   en sık konu: hastane (675)
+  ekonomi-gunluk    5,378   en sık konu: hastane (535)
+saatlik (TR saati): 03:711, 04:633, 05:1422, 06:2707, 07:4606, 08:6000, 09:6812, 10:6616, 11:6017, 12:5983, 13:5949, 14:5964, 15:5998, 16:5946, 17:5966, 18:5384, 19:5359, 20:5298, 21:4655, 22:3326, 23:2030, 00:1274, 01:694, 02:650
+  OLCUM Z9 | haber_std: indeksleme süresi / hız | 4.8 / 20,643 | s / belge·s⁻¹ | 1 | 100000 belge
+  OLCUM Z9 | haber_std: indeks boyutu | 13045558 | bayt | 1 | 1 shard, 0 kopya
+  OLCUM Z9 | haber_tr: indeksleme süresi / hız | 3.8 / 26,571 | s / belge·s⁻¹ | 1 | 100000 belge
+  OLCUM Z9 | haber_tr: indeks boyutu | 12780278 | bayt | 1 | 1 shard, 0 kopya
+  OLCUM Z9 | haber_tr_kat: indeksleme süresi / hız | 3.7 / 27,047 | s / belge·s⁻¹ | 1 | 100000 belge
+  OLCUM Z9 | haber_tr_kat: indeks boyutu | 12780214 | bayt | 1 | 1 shard, 0 kopya
+  OLCUM Z9 | 'ihracat' sonuç sayısı (std / tr / tr_kat) | 0 / 10357 / 10357 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'ihracatımızdan' sonuç sayısı (std / tr / tr_kat) | 3137 / 10357 / 10357 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'enflasyonlarından' sonuç sayısı (std / tr / tr_kat) | 0 / 6222 / 6222 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'depremlerden' sonuç sayısı (std / tr / tr_kat) | 3174 / 6363 / 6363 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'seçimlerin' sonuç sayısı (std / tr / tr_kat) | 4361 / 4361 / 4361 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'üniversitelerimizin' sonuç sayısı (std / tr / tr_kat) | 0 / 10303 / 10303 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'hastanelerde' sonuç sayısı (std / tr / tr_kat) | 0 / 15875 / 15875 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'aşıların' sonuç sayısı (std / tr / tr_kat) | 6891 / 9957 / 9957 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'yapay zeka' sonuç sayısı (std / tr / tr_kat) | 0 / 0 / 3309 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | 'yapay zekâ' sonuç sayısı (std / tr / tr_kat) | 0 / 3309 / 3309 | belge | 1 | metin alanı, 100000 belge
+  OLCUM Z9 | haber_tr 'ihracatımızdan' ilk 200 sonuçta ilgili | 200 | belge | 1 | metinde 'ihracat' alt dizgisi
+  OLCUM Z9 | haber_std: arama gecikmesi p50 / p95 | 1.8 / 2.7 | ms | 50 | match metin, ilk 10
+  OLCUM Z9 | haber_tr: arama gecikmesi p50 / p95 | 2.2 / 2.7 | ms | 50 | match metin, ilk 10
+  OLCUM Z9 | toplama sorgusu süresi (terms+date_histogram) | 74.3 | ms | 1 | haber_tr

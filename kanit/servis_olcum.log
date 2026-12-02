@@ -1,0 +1,13 @@
+belge sayısı: {'gundem_5dk': 172, 'kategori_hizi': 55}
+  indekssiz S1 gündem şimdi          p50=  0.33 ms  p95=  0.38 ms  p99=  0.46 ms  (0 belge)
+  indekssiz S2 konu son 1 saat       p50=  0.37 ms  p95=  0.45 ms  p99=  0.49 ms  (11 belge)
+  indekssiz S3 kategori hızı 30 dk   p50=  0.37 ms  p95=  0.45 ms  p99=  0.49 ms  (55 belge)
+  indeksli  S1 gündem şimdi          p50=  0.26 ms  p95=  0.32 ms  p99=   0.4 ms  (0 belge)
+  indeksli  S2 konu son 1 saat       p50=  0.29 ms  p95=  0.39 ms  p99=  0.45 ms  (11 belge)
+  indeksli  S3 kategori hızı 30 dk   p50=  0.39 ms  p95=   0.5 ms  p99=  0.57 ms  (55 belge)
+  OLCUM Z6 | S1 gündem şimdi p50/p95/p99 (indekssiz) | 0.33 / 0.38 / 0.46 | ms | 500 | deney a; 0 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}
+  OLCUM Z6 | S2 konu son 1 saat p50/p95/p99 (indekssiz) | 0.37 / 0.45 / 0.49 | ms | 500 | deney a; 11 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}
+  OLCUM Z6 | S3 kategori hızı 30 dk p50/p95/p99 (indekssiz) | 0.37 / 0.45 / 0.49 | ms | 500 | deney a; 55 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}
+  OLCUM Z6 | S1 gündem şimdi p50/p95/p99 (indeksli) | 0.26 / 0.32 / 0.4 | ms | 500 | deney a; 0 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}
+  OLCUM Z6 | S2 konu son 1 saat p50/p95/p99 (indeksli) | 0.29 / 0.39 / 0.45 | ms | 500 | deney a; 11 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}
+  OLCUM Z6 | S3 kategori hızı 30 dk p50/p95/p99 (indeksli) | 0.39 / 0.5 / 0.57 | ms | 500 | deney a; 55 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}

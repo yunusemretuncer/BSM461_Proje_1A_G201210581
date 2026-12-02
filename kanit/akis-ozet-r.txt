@@ -1,0 +1,15 @@
+AKIŞ DENEYİ 'r' — yeniden baslatma: 90. sn kill -9, 20 sn kapali
+  üreticinin gönderdiği olay (tekrarlar hariç)   : 28,800
+  Kafka'dan okunan mesaj (Delta ham tablosu)     : 28,851   (tekil bölüm+ofset: 28,851)
+    ↳ kirli (zorunlu alanı boş, sayıma alınmaz)   : 48
+    ↳ tekrar eden haber_id (üretici 2 kez yolladı): 51
+    ↳ temiz ve tekil haber                        : 28,752
+  A2 sayımı, watermark 150 sn (MongoDB toplamı)  : 28,752   eksik: 0
+     Spark'ın 'watermark yüzünden atıldı' sayısı : 0
+  W30 sayımı, watermark 30 sn                    : 25,244   eksik: 3,508
+     Spark'ın 'watermark yüzünden atıldı' sayısı : 3,363
+  Kafka bölümlerine dağılım (anahtar = kaynak)   : b1=15106 (ajans-kuzey+ekonomi-gunluk), b2=5916 (ajans-guney), b3=5937 (gazete-merkez+portal-hizli), b4=1 (), b5=1891 (yerel-haber)
+  A1 gündem alarmı: 4 alarm; uyarı gecikmesi (son olayın Kafka'ya varışı → MongoDB'ye alarm)
+     p50=1047 ms  p95=1047 ms  en fazla=1047 ms
+  yığın süresi (ms, girdi olan yığınlar) p50/p95 : a1 7948/11828 · a2 6855/10772 · w30 6827/11753
+  en büyük durum belleği (bayt)                  : a1 7,550,576 · a2 7,663,920 · w30 2,867,432

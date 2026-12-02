@@ -49,7 +49,16 @@ ilerleme = [json.loads(s) for s in open(os.path.join(o.KANIT, f"akis-ilerleme-{a
 def sorgu_ozet(ad):
     p = [x for x in ilerleme if x["sorgu"] == ad]
     sureler = sorted(x["sure_ms"] for x in p if x["girdi"] > 0)
+    detay = {}
+    for x in p:
+        if x["girdi"] > 0:
+            for k, v in (x.get("sure_detay") or {}).items():
+                detay.setdefault(k, []).append(v)
+    hizlar = [x for x in p if x["girdi"] > 0 and x.get("islem_hizi")]
     return {"yigin": len(p), "atilan": sum(x["watermark_atilan"] for x in p),
+            "detay_p50": {k: yuzdelik(sorted(v), 50) for k, v in detay.items()},
+            "girdi_hizi_ort": round(sum(x["girdi_hizi"] or 0 for x in hizlar) / max(len(hizlar), 1), 1),
+            "islem_hizi_ort": round(sum(x["islem_hizi"] for x in hizlar) / max(len(hizlar), 1), 1),
             "sure_p50": yuzdelik(sureler, 50), "sure_p95": yuzdelik(sureler, 95),
             "durum_bellek_max": max((x["durum_bellek"] for x in p), default=0)}
 q = {ad: sorgu_ozet(ad) for ad in ["ham", "a1", "a2", "w30"]}
@@ -70,6 +79,9 @@ ozet = f"""AKIŞ DENEYİ '{a.deney}' — {a.aciklama}
   A1 gündem alarmı: {len(uyarilar)} alarm; uyarı gecikmesi (son olayın Kafka'ya varışı → MongoDB'ye alarm)
      p50={yuzdelik(gecikme,50)} ms  p95={yuzdelik(gecikme,95)} ms  en fazla={gecikme[-1] if gecikme else None} ms
   yığın süresi (ms, girdi olan yığınlar) p50/p95 : a1 {q['a1']['sure_p50']}/{q['a1']['sure_p95']} · a2 {q['a2']['sure_p50']}/{q['a2']['sure_p95']} · w30 {q['w30']['sure_p50']}/{q['w30']['sure_p95']}
+  a1 yığın süresinin parçaları (p50, ms)        : {q['a1']['detay_p50']}
+  a1 ortalama girdi hızı / işleme hızı (olay/s)  : {q['a1']['girdi_hizi_ort']} / {q['a1']['islem_hizi_ort']}
+  EN KÖTÜ uyarı gecikmesi ≈ önceki yığının süresi + bu yığının süresi; a1 yığın p95 = {q['a1']['sure_p95']} ms
   en büyük durum belleği (bayt)                  : a1 {q['a1']['durum_bellek_max']:,} · a2 {q['a2']['durum_bellek_max']:,} · w30 {q['w30']['durum_bellek_max']:,}
 """
 print(ozet)
@@ -82,6 +94,8 @@ o.olcum_yaz([
     ("Z8", f"{D}: sayıma girmeyen, watermark 150 sn", temiz_tekil - sayilan_150, "olay", 1, f"Spark watermark_atilan={q['a2']['atilan']}"),
     ("Z8", f"{D}: sayıma girmeyen, watermark 30 sn", temiz_tekil - sayilan_30, "olay", 1, f"Spark watermark_atilan={q['w30']['atilan']}"),
     ("Z8", f"{D}: uyarı gecikmesi p50 / p95 / max", f"{yuzdelik(gecikme,50)} / {yuzdelik(gecikme,95)} / {gecikme[-1] if gecikme else None}", "ms", len(gecikme), "son olay Kafka'da → alarm MongoDB'de"),
+    ("Z8", f"{D}: a1 yığın süresi p50 / p95", f"{q['a1']['sure_p50']} / {q['a1']['sure_p95']}", "ms", q['a1']['yigin'], "tetik 2 sn; yığın bu süreden uzunsa olaylar sırada bekler"),
+    ("Z8", f"{D}: a1 yığın süresi parçaları p50", json.dumps(q['a1']['detay_p50']), "ms", q['a1']['yigin'], "walCommit/commitOffsets = checkpoint yazımı"),
     ("Z8", f"{D}: Kafka bölüm dağılımı", json.dumps(dict(sorted(bolumler.items()))), "mesaj", 1, "anahtar=kaynak"),
 ])
 spark.stop()

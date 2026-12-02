@@ -1,0 +1,22 @@
+AKIŞ DENEYİ 'b' — gec orani 0.3 ile, en fazla 2 dk gec
+  üreticinin gönderdiği olay (tekrarlar hariç)   : 28,800
+  Kafka'dan okunan mesaj (Delta ham tablosu)     : 28,858   (tekil bölüm+ofset: 28,858)
+    ↳ kirli (zorunlu alanı boş, sayıma alınmaz)   : 48
+    ↳ tekrar eden haber_id (üretici 2 kez yolladı): 58
+    ↳ temiz ve tekil haber                        : 28,752
+  A2 sayımı, watermark 150 sn (MongoDB toplamı)  : 28,752   eksik: 0
+     Spark'ın 'watermark yüzünden atıldı' sayısı : 0
+  W30 sayımı, watermark 30 sn                    : 21,555   eksik: 7,197
+     Spark'ın 'watermark yüzünden atıldı' sayısı : 7,212
+  Kafka bölümlerine dağılım (anahtar = kaynak)   : b0=2 (), b1=15050 (ajans-kuzey+ekonomi-gunluk), b2=5883 (ajans-guney), b3=6074 (gazete-merkez+portal-hizli), b4=1 (), b5=1848 (yerel-haber)
+  A1 gündem alarmı: 6 alarm; uyarı gecikmesi (son olayın Kafka'ya varışı → MongoDB'ye alarm)
+     p50=258 ms  p95=518 ms  en fazla=518 ms
+  yığın süresi (ms, girdi olan yığınlar) p50/p95 : a1 7711/10788 · a2 6802/11354 · w30 7280/10723
+  en büyük durum belleği (bayt)                  : a1 7,322,752 · a2 7,817,784 · w30 1,849,808
+
+  OLCUM Z8 | deney b: gönderilen olay | 28800 | olay | 1 | gec orani 0.3 ile, en fazla 2 dk gec
+  OLCUM Z8 | deney b: Kafka mesajı / kirli / tekrar / temiz-tekil | 28858 / 48 / 58 / 28752 | mesaj | 1 | 
+  OLCUM Z8 | deney b: sayıma girmeyen, watermark 150 sn | 0 | olay | 1 | Spark watermark_atilan=0
+  OLCUM Z8 | deney b: sayıma girmeyen, watermark 30 sn | 7197 | olay | 1 | Spark watermark_atilan=7212
+  OLCUM Z8 | deney b: uyarı gecikmesi p50 / p95 / max | 258 / 518 / 518 | ms | 6 | son olay Kafka'da → alarm MongoDB'de
+  OLCUM Z8 | deney b: Kafka bölüm dağılımı | {"0": 2, "1": 15050, "2": 5883, "3": 6074, "4": 1, "5": 1848} | mesaj | 1 | anahtar=kaynak

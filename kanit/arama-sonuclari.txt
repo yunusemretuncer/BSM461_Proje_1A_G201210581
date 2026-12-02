@@ -1,0 +1,22 @@
+SORGU                   |     haber_std |      haber_tr |  haber_tr_kat | analizör çıktısı (std → tr → tr_kat)
+ihracat                 |             0 |        10,357 |        10,357 | ihracat  →  ihracat  →  ihracat
+ihracatımızdan          |         3,137 |        10,357 |        10,357 | ihracatımızdan  →  ihracat  →  ihracat
+enflasyonlarından       |             0 |         6,222 |         6,222 | enflasyonlarından  →  enflasyon  →  enflasyon
+depremlerden            |         3,174 |         6,363 |         6,363 | depremlerden  →  deprem  →  deprem
+seçimlerin              |         4,361 |         4,361 |         4,361 | seçimlerin  →  seç  →  sec
+üniversitelerimizin     |             0 |        10,303 |        10,303 | üniversitelerimizin  →  üniversite  →  universite
+hastanelerde            |             0 |        15,875 |        15,875 | hastanelerde  →  hastane  →  hastane
+aşıların                |         6,891 |         9,957 |         9,957 | aşıların  →  aş  →  as
+yapay zeka              |             0 |             0 |         3,309 | yapay zeka  →  yapay zeka  →  yapay zeka
+yapay zekâ              |             0 |         3,309 |         3,309 | yapay zekâ  →  yapay zekâ  →  yapay zeka
+
+haber_tr 'ihracatımızdan' ilk 200 sonucun 200'ü metninde 'ihracat' geçiyor (kesinlik denetimi)
+
+TOPLAMA (haber_tr, 74 ms): kaynak başına haber ve en sık konusu
+  ajans-kuzey      47,135   en sık konu: hastane (4,665)
+  ajans-guney      19,949   en sık konu: hastane (1,986)
+  gazete-merkez    12,298   en sık konu: hastane (1,159)
+  portal-hizli      8,654   en sık konu: hastane (848)
+  yerel-haber       6,586   en sık konu: hastane (675)
+  ekonomi-gunluk    5,378   en sık konu: hastane (535)
+saatlik (TR saati): 03:711, 04:633, 05:1422, 06:2707, 07:4606, 08:6000, 09:6812, 10:6616, 11:6017, 12:5983, 13:5949, 14:5964, 15:5998, 16:5946, 17:5966, 18:5384, 19:5359, 20:5298, 21:4655, 22:3326, 23:2030, 00:1274, 01:694, 02:650

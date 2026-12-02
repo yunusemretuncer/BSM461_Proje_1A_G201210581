@@ -62,3 +62,47 @@ zaman,bilesen,olcum,deger,birim,tekrar,not
 2026-12-02T15:27:33,Z7,Delta sürüm (eklemeden önce → sonra),3 → 4,sürüm,1,replaceWhere ile o günün bölümü = tek commit
 2026-12-02T15:27:33,Z7,satır (önce → sonra),2989157 → 3203108,satır,1,yeni gün: 2026-12-01
 2026-12-02T15:27:33,Z7,versionAsOf ile eski sürüm satırı,2989157,satır,1,versionAsOf=3
+2026-12-02T16:01:33,Z8,deney a: gönderilen olay,28800,olay,1,kart orani: olaylarin yuzde 15i en fazla 2 dk gec
+2026-12-02T16:01:33,Z8,deney a: Kafka mesajı / kirli / tekrar / temiz-tekil,28851 / 48 / 51 / 28752,mesaj,1,
+2026-12-02T16:01:33,Z8,"deney a: sayıma girmeyen, watermark 150 sn",0,olay,1,Spark watermark_atilan=0
+2026-12-02T16:01:33,Z8,"deney a: sayıma girmeyen, watermark 30 sn",3568,olay,1,Spark watermark_atilan=3575
+2026-12-02T16:01:33,Z8,deney a: uyarı gecikmesi p50 / p95 / max,236 / 1014 / 1014,ms,6,son olay Kafka'da → alarm MongoDB'de
+2026-12-02T16:01:33,Z8,deney a: Kafka bölüm dağılımı,"{""1"": 15106, ""2"": 5915, ""3"": 5937, ""4"": 1, ""5"": 1892}",mesaj,1,anahtar=kaynak
+2026-12-02T16:07:40,Z8,deney b: gönderilen olay,28800,olay,1,"gec orani 0.3 ile, en fazla 2 dk gec"
+2026-12-02T16:07:40,Z8,deney b: Kafka mesajı / kirli / tekrar / temiz-tekil,28858 / 48 / 58 / 28752,mesaj,1,
+2026-12-02T16:07:40,Z8,"deney b: sayıma girmeyen, watermark 150 sn",0,olay,1,Spark watermark_atilan=0
+2026-12-02T16:07:40,Z8,"deney b: sayıma girmeyen, watermark 30 sn",7197,olay,1,Spark watermark_atilan=7212
+2026-12-02T16:07:40,Z8,deney b: uyarı gecikmesi p50 / p95 / max,258 / 518 / 518,ms,6,son olay Kafka'da → alarm MongoDB'de
+2026-12-02T16:07:40,Z8,deney b: Kafka bölüm dağılımı,"{""0"": 2, ""1"": 15050, ""2"": 5883, ""3"": 6074, ""4"": 1, ""5"": 1848}",mesaj,1,anahtar=kaynak
+2026-12-02T16:14:17,Z8,deney r: gönderilen olay,28800,olay,1,"yeniden baslatma: 90. sn kill -9, 20 sn kapali"
+2026-12-02T16:14:17,Z8,deney r: Kafka mesajı / kirli / tekrar / temiz-tekil,28851 / 48 / 51 / 28752,mesaj,1,
+2026-12-02T16:14:17,Z8,"deney r: sayıma girmeyen, watermark 150 sn",0,olay,1,Spark watermark_atilan=0
+2026-12-02T16:14:17,Z8,"deney r: sayıma girmeyen, watermark 30 sn",3508,olay,1,Spark watermark_atilan=3363
+2026-12-02T16:14:17,Z8,deney r: uyarı gecikmesi p50 / p95 / max,1047 / 1047 / 1047,ms,4,son olay Kafka'da → alarm MongoDB'de
+2026-12-02T16:14:17,Z8,deney r: Kafka bölüm dağılımı,"{""1"": 15106, ""2"": 5916, ""3"": 5937, ""4"": 1, ""5"": 1891}",mesaj,1,anahtar=kaynak
+2026-12-02T16:14:19,Z6,S1 gündem şimdi p50/p95/p99 (indekssiz),0.33 / 0.38 / 0.46,ms,500,"deney a; 0 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}"
+2026-12-02T16:14:19,Z6,S2 konu son 1 saat p50/p95/p99 (indekssiz),0.37 / 0.45 / 0.49,ms,500,"deney a; 11 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}"
+2026-12-02T16:14:19,Z6,S3 kategori hızı 30 dk p50/p95/p99 (indekssiz),0.37 / 0.45 / 0.49,ms,500,"deney a; 55 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}"
+2026-12-02T16:14:19,Z6,S1 gündem şimdi p50/p95/p99 (indeksli),0.26 / 0.32 / 0.4,ms,500,"deney a; 0 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}"
+2026-12-02T16:14:19,Z6,S2 konu son 1 saat p50/p95/p99 (indeksli),0.29 / 0.39 / 0.45,ms,500,"deney a; 11 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}"
+2026-12-02T16:14:19,Z6,S3 kategori hızı 30 dk p50/p95/p99 (indeksli),0.39 / 0.5 / 0.57,ms,500,"deney a; 55 belge döner; koleksiyon {'gundem_5dk': 172, 'kategori_hizi': 55}"
+2026-12-02T16:14:35,Z9,haber_std: indeksleme süresi / hız,"4.8 / 20,643",s / belge·s⁻¹,1,100000 belge
+2026-12-02T16:14:35,Z9,haber_std: indeks boyutu,13045558,bayt,1,"1 shard, 0 kopya"
+2026-12-02T16:14:35,Z9,haber_tr: indeksleme süresi / hız,"3.8 / 26,571",s / belge·s⁻¹,1,100000 belge
+2026-12-02T16:14:35,Z9,haber_tr: indeks boyutu,12780278,bayt,1,"1 shard, 0 kopya"
+2026-12-02T16:14:35,Z9,haber_tr_kat: indeksleme süresi / hız,"3.7 / 27,047",s / belge·s⁻¹,1,100000 belge
+2026-12-02T16:14:35,Z9,haber_tr_kat: indeks boyutu,12780214,bayt,1,"1 shard, 0 kopya"
+2026-12-02T16:14:35,Z9,'ihracat' sonuç sayısı (std / tr / tr_kat),0 / 10357 / 10357,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'ihracatımızdan' sonuç sayısı (std / tr / tr_kat),3137 / 10357 / 10357,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'enflasyonlarından' sonuç sayısı (std / tr / tr_kat),0 / 6222 / 6222,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'depremlerden' sonuç sayısı (std / tr / tr_kat),3174 / 6363 / 6363,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'seçimlerin' sonuç sayısı (std / tr / tr_kat),4361 / 4361 / 4361,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'üniversitelerimizin' sonuç sayısı (std / tr / tr_kat),0 / 10303 / 10303,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'hastanelerde' sonuç sayısı (std / tr / tr_kat),0 / 15875 / 15875,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'aşıların' sonuç sayısı (std / tr / tr_kat),6891 / 9957 / 9957,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'yapay zeka' sonuç sayısı (std / tr / tr_kat),0 / 0 / 3309,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,'yapay zekâ' sonuç sayısı (std / tr / tr_kat),0 / 3309 / 3309,belge,1,"metin alanı, 100000 belge"
+2026-12-02T16:14:35,Z9,haber_tr 'ihracatımızdan' ilk 200 sonuçta ilgili,200,belge,1,metinde 'ihracat' alt dizgisi
+2026-12-02T16:14:35,Z9,haber_std: arama gecikmesi p50 / p95,1.8 / 2.7,ms,50,"match metin, ilk 10"
+2026-12-02T16:14:35,Z9,haber_tr: arama gecikmesi p50 / p95,2.2 / 2.7,ms,50,"match metin, ilk 10"
+2026-12-02T16:14:35,Z9,toplama sorgusu süresi (terms+date_histogram),74.3,ms,1,haber_tr

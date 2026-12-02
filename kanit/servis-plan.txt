@@ -1,0 +1,2 @@
+S1 kazanan plan (indeksli):
+{'stage': 'FETCH', 'inputStage': {'stage': 'IXSCAN', 'keyPattern': {'pencere_bas': -1, 'esik_asildi': 1}, 'indexName': 'pencere_bas_-1_esik_asildi_1', 'isMultiKey': False, 'multiKeyPaths': {'pencere_bas': [], 'esik_asildi': []}, 'isUnique': False, 'isSparse': False, 'isPartial': False, 'indexVersion': 2, 'direction': 'forward', 'indexBounds': {'pencere_bas': ['[new Date(1796227140000), new Date(1796227140000)]'], 'esik_asildi': ['[true, true]']}}}
