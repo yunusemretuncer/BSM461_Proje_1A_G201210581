@@ -1,0 +1,9 @@
+  OLCUM Z5 | temizle + Delta'ya yaz süresi | 25.67 | s | 1 | 3 M ham satır → tablolar/haber + karantina
+  -> /kit/kanit/t1_kaynak_ozet.csv (6 satır)
+  -> /kit/kanit/t1_kaynak_kategori.csv (48 satır)
+  -> /kit/kanit/t1_tur.csv (3 satır)
+  -> /kit/kanit/t2_saat_konu.csv (5376 satır)
+  -> /kit/kanit/t2_gundem_saatlik.csv (336 satır)
+  -> /kit/kanit/t2_saat_yogunluk.csv (24 satır)
+  OLCUM Z5 | toplu iş toplam süresi (performans deneyi hariç) | 36.1 | s | 1 | oku+temizle+Delta+T1+T2+CSV
+Spark UI açık: http://localhost:4040 — 600 s bekleniyor (Stages ve bir aşamanın görev süresi dağılımının ekran görüntüsünü alın)
