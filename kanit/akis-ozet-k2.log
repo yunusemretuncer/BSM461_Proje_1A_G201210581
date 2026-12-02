@@ -1,0 +1,27 @@
+AKIŞ DENEYİ 'k2' — kirilma: 100 sn 240/s + 100 sn 600/s
+  üreticinin gönderdiği olay (tekrarlar hariç)   : 84,000
+  Kafka'dan okunan mesaj (Delta ham tablosu)     : 84,152   (tekil bölüm+ofset: 84,152)
+    ↳ kirli (zorunlu alanı boş, sayıma alınmaz)   : 142
+    ↳ tekrar eden haber_id (üretici 2 kez yolladı): 24,110
+    ↳ temiz ve tekil haber                        : 59,900
+  A2 sayımı, watermark 150 sn (MongoDB toplamı)  : 59,900   eksik: 0
+     Spark'ın 'watermark yüzünden atıldı' sayısı : 0
+  W30 sayımı, watermark 30 sn                    : 65,793   eksik: -5,893
+     Spark'ın 'watermark yüzünden atıldı' sayısı : 11,963
+  Kafka bölümlerine dağılım (anahtar = kaynak)   : b1=43903 (ajans-kuzey+ekonomi-gunluk), b2=17231 (ajans-guney), b3=17445 (gazete-merkez+portal-hizli), b4=5 (), b5=5568 (yerel-haber)
+  A1 gündem alarmı: 12 alarm; uyarı gecikmesi (son olayın Kafka'ya varışı → MongoDB'ye alarm)
+     p50=494 ms  p95=986 ms  en fazla=986 ms
+  yığın süresi (ms, girdi olan yığınlar) p50/p95 : a1 1158/1470 · a2 997/1224 · w30 1007/1214
+  a1 yığın süresinin parçaları (p50, ms)        : {'addBatch': 1029, 'commitOffsets': 47, 'getBatch': 0, 'latestOffset': 2, 'queryPlanning': 20, 'walCommit': 47}
+  a1 ortalama girdi hızı / işleme hızı (olay/s)  : 415.7 / 757.8
+  EN KÖTÜ uyarı gecikmesi ≈ önceki yığının süresi + bu yığının süresi; a1 yığın p95 = 1470 ms
+  en büyük durum belleği (bayt)                  : a1 15,145,880 · a2 15,112,984 · w30 7,845,080
+
+  OLCUM Z8 | deney k2: gönderilen olay | 84000 | olay | 1 | kirilma: 100 sn 240/s + 100 sn 600/s
+  OLCUM Z8 | deney k2: Kafka mesajı / kirli / tekrar / temiz-tekil | 84152 / 142 / 24110 / 59900 | mesaj | 1 | 
+  OLCUM Z8 | deney k2: sayıma girmeyen, watermark 150 sn | 0 | olay | 1 | Spark watermark_atilan=0
+  OLCUM Z8 | deney k2: sayıma girmeyen, watermark 30 sn | -5893 | olay | 1 | Spark watermark_atilan=11963
+  OLCUM Z8 | deney k2: uyarı gecikmesi p50 / p95 / max | 494 / 986 / 986 | ms | 12 | son olay Kafka'da → alarm MongoDB'de
+  OLCUM Z8 | deney k2: a1 yığın süresi p50 / p95 | 1158 / 1470 | ms | 105 | tetik 2 sn; yığın bu süreden uzunsa olaylar sırada bekler
+  OLCUM Z8 | deney k2: a1 yığın süresi parçaları p50 | {"addBatch": 1029, "commitOffsets": 47, "getBatch": 0, "latestOffset": 2, "queryPlanning": 20, "walCommit": 47} | ms | 105 | walCommit/commitOffsets = checkpoint yazımı
+  OLCUM Z8 | deney k2: Kafka bölüm dağılımı | {"1": 43903, "2": 17231, "3": 17445, "4": 5, "5": 5568} | mesaj | 1 | anahtar=kaynak

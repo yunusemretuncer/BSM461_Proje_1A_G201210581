@@ -106,3 +106,36 @@ zaman,bilesen,olcum,deger,birim,tekrar,not
 2026-12-02T16:14:35,Z9,haber_std: arama gecikmesi p50 / p95,1.8 / 2.7,ms,50,"match metin, ilk 10"
 2026-12-02T16:14:35,Z9,haber_tr: arama gecikmesi p50 / p95,2.2 / 2.7,ms,50,"match metin, ilk 10"
 2026-12-02T16:14:35,Z9,toplama sorgusu süresi (terms+date_histogram),74.3,ms,1,haber_tr
+2026-12-02T17:34:51,Z8,deney c: gönderilen olay,28800,olay,1,"checkpoint yerel disk, digerleri deney a ile ayni"
+2026-12-02T17:34:51,Z8,deney c: Kafka mesajı / kirli / tekrar / temiz-tekil,28851 / 48 / 51 / 28752,mesaj,1,
+2026-12-02T17:34:51,Z8,"deney c: sayıma girmeyen, watermark 150 sn",0,olay,1,Spark watermark_atilan=0
+2026-12-02T17:34:51,Z8,"deney c: sayıma girmeyen, watermark 30 sn",4112,olay,1,Spark watermark_atilan=4120
+2026-12-02T17:34:51,Z8,deney c: uyarı gecikmesi p50 / p95 / max,1009 / 1039 / 1039,ms,4,son olay Kafka'da → alarm MongoDB'de
+2026-12-02T17:34:51,Z8,deney c: a1 yığın süresi p50 / p95,1064 / 1292,ms,124,tetik 2 sn; yığın bu süreden uzunsa olaylar sırada bekler
+2026-12-02T17:34:51,Z8,deney c: a1 yığın süresi parçaları p50,"{""addBatch"": 954, ""commitOffsets"": 44, ""getBatch"": 0, ""latestOffset"": 2, ""queryPlanning"": 16, ""walCommit"": 42}",ms,124,walCommit/commitOffsets = checkpoint yazımı
+2026-12-02T17:34:51,Z8,deney c: Kafka bölüm dağılımı,"{""1"": 15107, ""2"": 5917, ""3"": 5936, ""5"": 1891}",mesaj,1,anahtar=kaynak
+2026-12-02T17:42:26,Z8,deney k1: gönderilen olay,36000,olay,1,kirilma: 60. sn Kafka 45 sn durduruldu
+2026-12-02T17:42:26,Z8,deney k1: Kafka mesajı / kirli / tekrar / temiz-tekil,36071 / 57 / 71 / 35943,mesaj,1,
+2026-12-02T17:42:26,Z8,"deney k1: sayıma girmeyen, watermark 150 sn",0,olay,1,Spark watermark_atilan=0
+2026-12-02T17:42:26,Z8,"deney k1: sayıma girmeyen, watermark 30 sn",4687,olay,1,Spark watermark_atilan=4696
+2026-12-02T17:42:26,Z8,deney k1: uyarı gecikmesi p50 / p95 / max,425 / 1155 / 1155,ms,6,son olay Kafka'da → alarm MongoDB'de
+2026-12-02T17:42:26,Z8,deney k1: a1 yığın süresi p50 / p95,1179 / 1368,ms,123,tetik 2 sn; yığın bu süreden uzunsa olaylar sırada bekler
+2026-12-02T17:42:26,Z8,deney k1: a1 yığın süresi parçaları p50,"{""addBatch"": 1047, ""commitOffsets"": 45, ""getBatch"": 0, ""latestOffset"": 2, ""queryPlanning"": 20, ""walCommit"": 44}",ms,123,walCommit/commitOffsets = checkpoint yazımı
+2026-12-02T17:42:26,Z8,deney k1: Kafka bölüm dağılımı,"{""1"": 18831, ""2"": 7402, ""3"": 7455, ""5"": 2383}",mesaj,1,anahtar=kaynak
+2026-12-02T17:48:03,Z8,deney k2: gönderilen olay,84000,olay,1,kirilma: 100 sn 240/s + 100 sn 600/s
+2026-12-02T17:48:03,Z8,deney k2: Kafka mesajı / kirli / tekrar / temiz-tekil,84152 / 142 / 24110 / 59900,mesaj,1,
+2026-12-02T17:48:03,Z8,"deney k2: sayıma girmeyen, watermark 150 sn",0,olay,1,Spark watermark_atilan=0
+2026-12-02T17:48:03,Z8,"deney k2: sayıma girmeyen, watermark 30 sn",-5893,olay,1,Spark watermark_atilan=11963
+2026-12-02T17:48:03,Z8,deney k2: uyarı gecikmesi p50 / p95 / max,494 / 986 / 986,ms,12,son olay Kafka'da → alarm MongoDB'de
+2026-12-02T17:48:03,Z8,deney k2: a1 yığın süresi p50 / p95,1158 / 1470,ms,105,tetik 2 sn; yığın bu süreden uzunsa olaylar sırada bekler
+2026-12-02T17:48:03,Z8,deney k2: a1 yığın süresi parçaları p50,"{""addBatch"": 1029, ""commitOffsets"": 47, ""getBatch"": 0, ""latestOffset"": 2, ""queryPlanning"": 20, ""walCommit"": 47}",ms,105,walCommit/commitOffsets = checkpoint yazımı
+2026-12-02T17:48:03,Z8,deney k2: Kafka bölüm dağılımı,"{""1"": 43903, ""2"": 17231, ""3"": 17445, ""4"": 5, ""5"": 5568}",mesaj,1,anahtar=kaynak
+2026-12-02T17:48:31,Z7,atomiklik deneyi başlangıç satırı (Delta / Parquet),3203108 / 3203108,satır,1,
+2026-12-02T17:50:16,Z7,öldürmeden sonra Delta satırı,3203108,satır,1,son sürüm v1 (WRITE)
+2026-12-02T17:50:16,Z7,öldürmeden sonra çıplak Parquet satırı,3203108,satır,1,"_SUCCESS=True, 12 dosya"
+2026-12-02T17:51:40,Z6,S1 gündem şimdi p50/p95/p99 (indekssiz),151.14 / 184.32 / 253.01,ms,200,"deney olcek30; 1 belge döner; koleksiyon {'gundem_5dk': 691200, 'kategori_hizi': 345600}"
+2026-12-02T17:51:40,Z6,S2 konu son 1 saat p50/p95/p99 (indekssiz),135.13 / 149.64 / 222.39,ms,200,"deney olcek30; 61 belge döner; koleksiyon {'gundem_5dk': 691200, 'kategori_hizi': 345600}"
+2026-12-02T17:51:40,Z6,S3 kategori hızı 30 dk p50/p95/p99 (indekssiz),65.99 / 73.61 / 107.44,ms,200,"deney olcek30; 248 belge döner; koleksiyon {'gundem_5dk': 691200, 'kategori_hizi': 345600}"
+2026-12-02T17:51:40,Z6,S1 gündem şimdi p50/p95/p99 (indeksli),0.29 / 0.36 / 0.43,ms,200,"deney olcek30; 1 belge döner; koleksiyon {'gundem_5dk': 691200, 'kategori_hizi': 345600}"
+2026-12-02T17:51:40,Z6,S2 konu son 1 saat p50/p95/p99 (indeksli),0.39 / 0.47 / 0.7,ms,200,"deney olcek30; 61 belge döner; koleksiyon {'gundem_5dk': 691200, 'kategori_hizi': 345600}"
+2026-12-02T17:51:40,Z6,S3 kategori hızı 30 dk p50/p95/p99 (indeksli),0.96 / 1.14 / 1.25,ms,200,"deney olcek30; 248 belge döner; koleksiyon {'gundem_5dk': 691200, 'kategori_hizi': 345600}"

@@ -1,0 +1,38 @@
+→ Kafka 'haberler-k1' · acks=all · idempotent=açık
+→ Kafka 'haberler-k1' konusuna saniyede ~120 olay · geç oranı 0.15 (en fazla 2 dk) · Ctrl+C ile dur
+  1.200 olay gönderildi
+  2.400 olay gönderildi
+  3.600 olay gönderildi
+  4.800 olay gönderildi
+  6.000 olay gönderildi
+  7.200 olay gönderildi
+%6|1796232969.081|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 60235ms in state UP)
+%3|1796232969.082|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.27.0.2:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796232969.282|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.27.0.2:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+  8.400 olay gönderildi
+%3|1796232982.205|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7953ms in state CONNECT)
+  9.600 olay gönderildi
+  10.800 olay gönderildi
+%3|1796233001.157|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7951ms in state CONNECT, 2 identical error(s) suppressed)
+  12.000 olay gönderildi
+%3|1796233017.254|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.27.0.2:29092 failed: Connection refused (after 4001ms in state CONNECT)
+  13.200 olay gönderildi
+  14.400 olay gönderildi
+  15.600 olay gönderildi
+  16.800 olay gönderildi
+  18.000 olay gönderildi
+  19.200 olay gönderildi
+  20.400 olay gönderildi
+  21.600 olay gönderildi
+  22.800 olay gönderildi
+  24.000 olay gönderildi
+  25.200 olay gönderildi
+  26.400 olay gönderildi
+  27.600 olay gönderildi
+  28.800 olay gönderildi
+  30.000 olay gönderildi
+  31.200 olay gönderildi
+  32.400 olay gönderildi
+  33.600 olay gönderildi
+  34.800 olay gönderildi
+✓ toplam 36.000 olay

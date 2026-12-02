@@ -1,0 +1,13 @@
+→ Kafka 'haberler-k2' · acks=all · idempotent=açık
+→ Kafka 'haberler-k2' konusuna saniyede ~240 olay · geç oranı 0.15 (en fazla 2 dk) · Ctrl+C ile dur
+%4|1796233364.052|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+  2.400 olay gönderildi
+  4.800 olay gönderildi
+  7.200 olay gönderildi
+  9.600 olay gönderildi
+  12.000 olay gönderildi
+  14.400 olay gönderildi
+  16.800 olay gönderildi
+  19.200 olay gönderildi
+  21.600 olay gönderildi
+✓ toplam 24.000 olay

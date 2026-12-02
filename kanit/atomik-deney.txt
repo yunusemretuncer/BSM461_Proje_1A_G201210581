@@ -13,3 +13,7 @@ Parquet: OKUNAMADI — AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to inf
 Delta: okunabildi, 3,203,108 satır; sürümler: v0 WRITE
 Parquet: OKUNAMADI — AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.; _SUCCESS: False; dosya: 33
 
+2026-12-02 17:50:16
+Delta: okunabildi, 3,203,108 satır; sürümler: v0 WRITE, v1 WRITE
+Parquet: okunabildi, 3,203,108 satır; _SUCCESS var mı: True; dosya: 12
+

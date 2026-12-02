@@ -1,0 +1,11 @@
+
+2026-12-02T20:36:08.7899023+03:00  K1: docker compose stop kafka (uretici ve akis isi calisiyor)
+2026-12-02T20:36:55.3230973+03:00  K1: docker compose start kafka
+2026-12-02T20:37:11.0549682+03:00  K1: uretici gunlugunun sonu (Kafka acildiktan 15 sn sonra): %3|1796233001.157|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7951ms in state CONNECT, 2 identical error(s) suppressed) /   12.000 olay g├Ânderildi / %3|1796233017.254|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.27.0.2:29092 failed: Connection refused (after 4001ms in state CONNECT) /   13.200 olay g├Ânderildi /   14.400 olay g├Ânderildi
+2026-12-02T20:42:10.3941939+03:00  K1: akis isinin hata satirlari: 
+2026-12-02T20:44:29.1149342+03:00  K2: 240/s bitti, 600/s basliyor
+2026-12-02T20:48:47.9791201+03:00  K3: docker compose stop s3 (Delta yazma suruyor)
+2026-12-02T20:49:39.0340825+03:00  K3: yazma isinin hata satirlari (S3 kapaliyken): 
+2026-12-02T20:49:39.0357001+03:00  K3: docker compose start s3
+2026-12-02T20:50:04.6193912+03:00  K3: yazma isinin son satirlari: YAZMA BA┼ŞLADI ÔåÆ delta
+2026-12-02T20:50:17.3479325+03:00  K3: S3 geri geldikten sonra tablolar: Delta: okunabildi, 3,203,108 sat─▒r; s├╝r├╝mler: v0 WRITE, v1 WRITE / Parquet: okunabildi, 3,203,108 sat─▒r; _SUCCESS var m─▒: True; dosya: 12

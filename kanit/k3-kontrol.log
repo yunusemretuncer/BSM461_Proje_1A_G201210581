@@ -1,0 +1,4 @@
+Delta: okunabildi, 3,203,108 satır; sürümler: v0 WRITE, v1 WRITE
+Parquet: okunabildi, 3,203,108 satır; _SUCCESS var mı: True; dosya: 12
+  OLCUM Z7 | öldürmeden sonra Delta satırı | 3203108 | satır | 1 | son sürüm v1 (WRITE)
+  OLCUM Z7 | öldürmeden sonra çıplak Parquet satırı | 3203108 | satır | 1 | _SUCCESS=True, 12 dosya

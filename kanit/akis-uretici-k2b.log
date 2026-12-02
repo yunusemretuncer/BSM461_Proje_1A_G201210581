@@ -1,0 +1,12 @@
+→ Kafka 'haberler-k2' · acks=all · idempotent=açık
+→ Kafka 'haberler-k2' konusuna saniyede ~600 olay · geç oranı 0.15 (en fazla 2 dk) · Ctrl+C ile dur
+  6.000 olay gönderildi
+  12.000 olay gönderildi
+  18.000 olay gönderildi
+  24.000 olay gönderildi
+  30.000 olay gönderildi
+  36.000 olay gönderildi
+  42.000 olay gönderildi
+  48.000 olay gönderildi
+  54.000 olay gönderildi
+✓ toplam 60.000 olay
