@@ -1,0 +1,16 @@
+  OLCUM Z3 | anahtar kaynak: farklı değer / en büyük anahtarın payı | 6 / %47.0 | adet / % | 1 | 
+  OLCUM Z3 | anahtar kaynak: en dolu bölüm ÷ ortalama (8 bölüm) | 4.18 | kat | 1 | boş olmayan bölüm: 4/8
+  OLCUM Z3 | anahtar kategori: farklı değer / en büyük anahtarın payı | 8 / %35.0 | adet / % | 1 | 
+  OLCUM Z3 | anahtar kategori: en dolu bölüm ÷ ortalama (8 bölüm) | 2.8 | kat | 1 | boş olmayan bölüm: 6/8
+  OLCUM Z3 | anahtar konu: farklı değer / en büyük anahtarın payı | 16 / %7.4 | adet / % | 1 | 
+  OLCUM Z3 | anahtar konu: en dolu bölüm ÷ ortalama (8 bölüm) | 1.97 | kat | 1 | boş olmayan bölüm: 8/8
+  OLCUM Z3 | anahtar tarih: farklı değer / en büyük anahtarın payı | 14 / %7.1 | adet / % | 1 | 
+  OLCUM Z3 | anahtar tarih: en dolu bölüm ÷ ortalama (8 bölüm) | 2.29 | kat | 1 | boş olmayan bölüm: 6/8
+  OLCUM Z3 | anahtar kaynak+kategori: farklı değer / en büyük anahtarın payı | 48 / %30.5 | adet / % | 1 | 
+  OLCUM Z3 | anahtar kaynak+kategori: en dolu bölüm ÷ ortalama (8 bölüm) | 2.65 | kat | 1 | boş olmayan bölüm: 8/8
+  OLCUM Z3 | anahtar haber_id: farklı değer / en büyük anahtarın payı | 2989157 / %0.0 | adet / % | 1 | 
+  OLCUM Z3 | anahtar haber_id: en dolu bölüm ÷ ortalama (8 bölüm) | 1.0 | kat | 1 | boş olmayan bölüm: 8/8
+  OLCUM Z3 | anahtar kaynak+tuz(8): farklı değer / en büyük anahtarın payı | 48 / %5.9 | adet / % | 1 | 
+  OLCUM Z3 | anahtar kaynak+tuz(8): en dolu bölüm ÷ ortalama (8 bölüm) | 1.64 | kat | 1 | boş olmayan bölüm: 8/8
+  -> /kit/kanit/z3_anahtar_dengesi.csv (7 satır)
+  -> /kit/kanit/z3_kaynak_dagilimi.csv (6 satır)

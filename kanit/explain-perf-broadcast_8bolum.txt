@@ -1,0 +1,117 @@
+== Physical Plan ==
+AdaptiveSparkPlan (20)
++- Window (19)
+   +- Sort (18)
+      +- Project (17)
+         +- Window (16)
+            +- Sort (15)
+               +- Exchange (14)
+                  +- HashAggregate (13)
+                     +- Exchange (12)
+                        +- HashAggregate (11)
+                           +- Project (10)
+                              +- BroadcastHashJoin LeftOuter BuildRight (9)
+                                 :- InMemoryTableScan (1)
+                                 :     +- InMemoryRelation (2)
+                                 :           +- * Project (5)
+                                 :              +- * ColumnarToRow (4)
+                                 :                 +- Scan parquet  (3)
+                                 +- BroadcastExchange (8)
+                                    +- Filter (7)
+                                       +- Scan csv  (6)
+
+
+(1) InMemoryTableScan
+Output [2]: [kaynak#2468, kategori#2469]
+Arguments: [kaynak#2468, kategori#2469]
+
+(2) InMemoryRelation
+Arguments: [kaynak#2468, kategori#2469], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@68871b04,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Project [kaynak#2468, kategori#2469]
++- *(1) ColumnarToRow
+   +- FileScan parquet [kaynak#2468,kategori#2469,tarih#2472] Batched: true, DataFilters: [], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[s3a://tablolar/haber], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<kaynak:string,kategori:string>
+,None)
+
+(3) Scan parquet 
+Output [3]: [kaynak#2468, kategori#2469, tarih#2472]
+Batched: true
+Location: PreparedDeltaFileIndex [s3a://tablolar/haber]
+ReadSchema: struct<kaynak:string,kategori:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [3]: [kaynak#2468, kategori#2469, tarih#2472]
+
+(5) Project [codegen id : 1]
+Output [2]: [kaynak#2468, kategori#2469]
+Input [3]: [kaynak#2468, kategori#2469, tarih#2472]
+
+(6) Scan csv 
+Output [3]: [kaynak#2503, tur#2504, sehir#2505]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/haber/kaynaklar.csv]
+PushedFilters: [IsNotNull(kaynak)]
+ReadSchema: struct<kaynak:string,tur:string,sehir:string>
+
+(7) Filter
+Input [3]: [kaynak#2503, tur#2504, sehir#2505]
+Condition : isnotnull(kaynak#2503)
+
+(8) BroadcastExchange
+Input [3]: [kaynak#2503, tur#2504, sehir#2505]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3571]
+
+(9) BroadcastHashJoin
+Left keys [1]: [kaynak#2468]
+Right keys [1]: [kaynak#2503]
+Join type: LeftOuter
+Join condition: None
+
+(10) Project
+Output [4]: [kaynak#2468, kategori#2469, tur#2504, sehir#2505]
+Input [5]: [kaynak#2468, kategori#2469, kaynak#2503, tur#2504, sehir#2505]
+
+(11) HashAggregate
+Input [4]: [kaynak#2468, kategori#2469, tur#2504, sehir#2505]
+Keys [4]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#8433L]
+Results [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, count#8434L]
+
+(12) Exchange
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, count#8434L]
+Arguments: hashpartitioning(kaynak#2468, tur#2504, sehir#2505, kategori#2469, 8), ENSURE_REQUIREMENTS, [plan_id=3576]
+
+(13) HashAggregate
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, count#8434L]
+Keys [4]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#8362L]
+Results [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, count(1)#8362L AS haber#8363L]
+
+(14) Exchange
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#8363L]
+Arguments: hashpartitioning(kaynak#2468, 8), ENSURE_REQUIREMENTS, [plan_id=3579]
+
+(15) Sort
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#8363L]
+Arguments: [kaynak#2468 ASC NULLS FIRST], false, 0
+
+(16) Window
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#8363L]
+Arguments: [sum(haber#8363L) windowspecdefinition(kaynak#2468, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS kaynak_toplam#8370L], [kaynak#2468]
+
+(17) Project
+Output [7]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#8363L, kaynak_toplam#8370L, round((cast((haber#8363L * 100) as double) / cast(kaynak_toplam#8370L as double)), 1) AS kategori_payi#8377]
+Input [6]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#8363L, kaynak_toplam#8370L]
+
+(18) Sort
+Input [7]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#8363L, kaynak_toplam#8370L, kategori_payi#8377]
+Arguments: [kaynak#2468 ASC NULLS FIRST, haber#8363L DESC NULLS LAST], false, 0
+
+(19) Window
+Input [7]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#8363L, kaynak_toplam#8370L, kategori_payi#8377]
+Arguments: [row_number() windowspecdefinition(kaynak#2468, haber#8363L DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS sira#8386], [kaynak#2468], [haber#8363L DESC NULLS LAST]
+
+(20) AdaptiveSparkPlan
+Output [8]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#8363L, kaynak_toplam#8370L, kategori_payi#8377, sira#8386]
+Arguments: isFinalPlan=false
+

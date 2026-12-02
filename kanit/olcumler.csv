@@ -40,3 +40,25 @@ zaman,bilesen,olcum,deger,birim,tekrar,not
 2026-12-01T15:46:27,Z7,öldürmeden sonra çıplak Parquet,okunamadı,,1,"_SUCCESS=False, 33 dosya; AnalysisException"
 2026-12-01T15:47:00,Z7,öldürmeden sonra Delta satırı,3203108,satır,1,son sürüm v0 (WRITE)
 2026-12-01T15:47:00,Z7,öldürmeden sonra çıplak Parquet,okunamadı,,1,"_SUCCESS=False, 33 dosya; AnalysisException"
+2026-12-02T15:23:48,Z3,anahtar kaynak: farklı değer / en büyük anahtarın payı,6 / %47.0,adet / %,1,
+2026-12-02T15:23:48,Z3,anahtar kaynak: en dolu bölüm ÷ ortalama (8 bölüm),4.18,kat,1,boş olmayan bölüm: 4/8
+2026-12-02T15:23:48,Z3,anahtar kategori: farklı değer / en büyük anahtarın payı,8 / %35.0,adet / %,1,
+2026-12-02T15:23:48,Z3,anahtar kategori: en dolu bölüm ÷ ortalama (8 bölüm),2.8,kat,1,boş olmayan bölüm: 6/8
+2026-12-02T15:23:48,Z3,anahtar konu: farklı değer / en büyük anahtarın payı,16 / %7.4,adet / %,1,
+2026-12-02T15:23:48,Z3,anahtar konu: en dolu bölüm ÷ ortalama (8 bölüm),1.97,kat,1,boş olmayan bölüm: 8/8
+2026-12-02T15:23:48,Z3,anahtar tarih: farklı değer / en büyük anahtarın payı,14 / %7.1,adet / %,1,
+2026-12-02T15:23:48,Z3,anahtar tarih: en dolu bölüm ÷ ortalama (8 bölüm),2.29,kat,1,boş olmayan bölüm: 6/8
+2026-12-02T15:23:48,Z3,anahtar kaynak+kategori: farklı değer / en büyük anahtarın payı,48 / %30.5,adet / %,1,
+2026-12-02T15:23:48,Z3,anahtar kaynak+kategori: en dolu bölüm ÷ ortalama (8 bölüm),2.65,kat,1,boş olmayan bölüm: 8/8
+2026-12-02T15:23:48,Z3,anahtar haber_id: farklı değer / en büyük anahtarın payı,2989157 / %0.0,adet / %,1,
+2026-12-02T15:23:48,Z3,anahtar haber_id: en dolu bölüm ÷ ortalama (8 bölüm),1.0,kat,1,boş olmayan bölüm: 8/8
+2026-12-02T15:23:48,Z3,anahtar kaynak+tuz(8): farklı değer / en büyük anahtarın payı,48 / %5.9,adet / %,1,
+2026-12-02T15:23:48,Z3,anahtar kaynak+tuz(8): en dolu bölüm ÷ ortalama (8 bölüm),1.64,kat,1,boş olmayan bölüm: 8/8
+2026-12-02T15:24:24,Z5,temizle + Delta'ya yaz süresi,26.66,s,1,3 M ham satır → tablolar/haber + karantina
+2026-12-02T15:24:34,Z5,toplu iş toplam süresi (performans deneyi hariç),38.7,s,1,oku+temizle+Delta+T1+T2+CSV
+2026-12-02T15:24:36,Z5,T1 süresi — broadcast_8bolum,0.31,s,3,"join=BroadcastHashJoin; tek tek: [0.41, 0.261, 0.26]"
+2026-12-02T15:24:39,Z5,T1 süresi — sortmerge_8bolum,0.864,s,3,"join=SortMergeJoin; tek tek: [1.028, 0.831, 0.733]"
+2026-12-02T15:24:40,Z5,T1 süresi — broadcast_200bolum,0.265,s,3,"join=BroadcastHashJoin; tek tek: [0.279, 0.287, 0.229]"
+2026-12-02T15:27:33,Z7,Delta sürüm (eklemeden önce → sonra),3 → 4,sürüm,1,replaceWhere ile o günün bölümü = tek commit
+2026-12-02T15:27:33,Z7,satır (önce → sonra),2989157 → 3203108,satır,1,yeni gün: 2026-12-01
+2026-12-02T15:27:33,Z7,versionAsOf ile eski sürüm satırı,2989157,satır,1,versionAsOf=3

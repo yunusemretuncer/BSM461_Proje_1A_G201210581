@@ -21,83 +21,83 @@ AdaptiveSparkPlan (17)
 
 
 (1) Scan parquet 
-Output [3]: [kaynak#1749, kategori#1750, tarih#1753]
+Output [3]: [kaynak#2468, kategori#2469, tarih#2472]
 Batched: true
 Location: PreparedDeltaFileIndex [s3a://tablolar/haber]
 ReadSchema: struct<kaynak:string,kategori:string>
 
 (2) Project
-Output [2]: [kaynak#1749, kategori#1750]
-Input [3]: [kaynak#1749, kategori#1750, tarih#1753]
+Output [2]: [kaynak#2468, kategori#2469]
+Input [3]: [kaynak#2468, kategori#2469, tarih#2472]
 
 (3) Scan csv 
-Output [3]: [kaynak#1784, tur#1785, sehir#1786]
+Output [3]: [kaynak#2503, tur#2504, sehir#2505]
 Batched: false
 Location: InMemoryFileIndex [s3a://ham/boyut/haber/kaynaklar.csv]
 PushedFilters: [IsNotNull(kaynak)]
 ReadSchema: struct<kaynak:string,tur:string,sehir:string>
 
 (4) Filter
-Input [3]: [kaynak#1784, tur#1785, sehir#1786]
-Condition : isnotnull(kaynak#1784)
+Input [3]: [kaynak#2503, tur#2504, sehir#2505]
+Condition : isnotnull(kaynak#2503)
 
 (5) BroadcastExchange
-Input [3]: [kaynak#1784, tur#1785, sehir#1786]
-Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=514]
+Input [3]: [kaynak#2503, tur#2504, sehir#2505]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=634]
 
 (6) BroadcastHashJoin
-Left keys [1]: [kaynak#1749]
-Right keys [1]: [kaynak#1784]
+Left keys [1]: [kaynak#2468]
+Right keys [1]: [kaynak#2503]
 Join type: LeftOuter
 Join condition: None
 
 (7) Project
-Output [4]: [kaynak#1749, kategori#1750, tur#1785, sehir#1786]
-Input [5]: [kaynak#1749, kategori#1750, kaynak#1784, tur#1785, sehir#1786]
+Output [4]: [kaynak#2468, kategori#2469, tur#2504, sehir#2505]
+Input [5]: [kaynak#2468, kategori#2469, kaynak#2503, tur#2504, sehir#2505]
 
 (8) HashAggregate
-Input [4]: [kaynak#1749, kategori#1750, tur#1785, sehir#1786]
-Keys [4]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750]
+Input [4]: [kaynak#2468, kategori#2469, tur#2504, sehir#2505]
+Keys [4]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469]
 Functions [1]: [partial_count(1)]
-Aggregate Attributes [1]: [count#2693L]
-Results [5]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, count#2694L]
+Aggregate Attributes [1]: [count#3412L]
+Results [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, count#3413L]
 
 (9) Exchange
-Input [5]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, count#2694L]
-Arguments: hashpartitioning(kaynak#1749, tur#1785, sehir#1786, kategori#1750, 8), ENSURE_REQUIREMENTS, [plan_id=519]
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, count#3413L]
+Arguments: hashpartitioning(kaynak#2468, tur#2504, sehir#2505, kategori#2469, 8), ENSURE_REQUIREMENTS, [plan_id=639]
 
 (10) HashAggregate
-Input [5]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, count#2694L]
-Keys [4]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750]
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, count#3413L]
+Keys [4]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469]
 Functions [1]: [count(1)]
-Aggregate Attributes [1]: [count(1)#1825L]
-Results [5]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, count(1)#1825L AS haber#1826L]
+Aggregate Attributes [1]: [count(1)#2544L]
+Results [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, count(1)#2544L AS haber#2545L]
 
 (11) Exchange
-Input [5]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, haber#1826L]
-Arguments: hashpartitioning(kaynak#1749, 8), ENSURE_REQUIREMENTS, [plan_id=522]
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#2545L]
+Arguments: hashpartitioning(kaynak#2468, 8), ENSURE_REQUIREMENTS, [plan_id=642]
 
 (12) Sort
-Input [5]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, haber#1826L]
-Arguments: [kaynak#1749 ASC NULLS FIRST], false, 0
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#2545L]
+Arguments: [kaynak#2468 ASC NULLS FIRST], false, 0
 
 (13) Window
-Input [5]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, haber#1826L]
-Arguments: [sum(haber#1826L) windowspecdefinition(kaynak#1749, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS kaynak_toplam#1833L], [kaynak#1749]
+Input [5]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#2545L]
+Arguments: [sum(haber#2545L) windowspecdefinition(kaynak#2468, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS kaynak_toplam#2552L], [kaynak#2468]
 
 (14) Project
-Output [7]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, haber#1826L, kaynak_toplam#1833L, round((cast((haber#1826L * 100) as double) / cast(kaynak_toplam#1833L as double)), 1) AS kategori_payi#1840]
-Input [6]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, haber#1826L, kaynak_toplam#1833L]
+Output [7]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#2545L, kaynak_toplam#2552L, round((cast((haber#2545L * 100) as double) / cast(kaynak_toplam#2552L as double)), 1) AS kategori_payi#2559]
+Input [6]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#2545L, kaynak_toplam#2552L]
 
 (15) Sort
-Input [7]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, haber#1826L, kaynak_toplam#1833L, kategori_payi#1840]
-Arguments: [kaynak#1749 ASC NULLS FIRST, haber#1826L DESC NULLS LAST], false, 0
+Input [7]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#2545L, kaynak_toplam#2552L, kategori_payi#2559]
+Arguments: [kaynak#2468 ASC NULLS FIRST, haber#2545L DESC NULLS LAST], false, 0
 
 (16) Window
-Input [7]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, haber#1826L, kaynak_toplam#1833L, kategori_payi#1840]
-Arguments: [row_number() windowspecdefinition(kaynak#1749, haber#1826L DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS sira#1849], [kaynak#1749], [haber#1826L DESC NULLS LAST]
+Input [7]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#2545L, kaynak_toplam#2552L, kategori_payi#2559]
+Arguments: [row_number() windowspecdefinition(kaynak#2468, haber#2545L DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS sira#2568], [kaynak#2468], [haber#2545L DESC NULLS LAST]
 
 (17) AdaptiveSparkPlan
-Output [8]: [kaynak#1749, tur#1785, sehir#1786, kategori#1750, haber#1826L, kaynak_toplam#1833L, kategori_payi#1840, sira#1849]
+Output [8]: [kaynak#2468, tur#2504, sehir#2505, kategori#2469, haber#2545L, kaynak_toplam#2552L, kategori_payi#2559, sira#2568]
 Arguments: isFinalPlan=false
 

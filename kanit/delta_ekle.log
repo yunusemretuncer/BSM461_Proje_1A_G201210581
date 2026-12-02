@@ -1,8 +1,15 @@
-Traceback (most recent call last):
-  File "/kit/is/delta_deney.py", line 44, in <module>
-    .select(F.date_format("tarih", "yyyy-MM-dd")).distinct().orderBy(1).collect()]
-  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 2742, in sort
-  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 2779, in _sort_cols
-  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 2779, in <listcomp>
-  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/column.py", line 65, in _to_java_column
-pyspark.errors.exceptions.base.PySparkTypeError: [NOT_COLUMN_OR_STR] Argument `col` should be a Column or str, got int.
+DESCRIBE HISTORY delta.`s3a://tablolar/haber`
+  v0  2026-12-01 15:31:54  WRITE    {'mode': 'Overwrite', 'partitionBy': '["tarih"]'}  {'numOutputRows': '2994015', 'numOutputBytes': '122750744', 'numFiles': '112'}
+  v1  2026-12-01 15:44:41  WRITE    {'mode': 'Overwrite', 'partitionBy': '["tarih"]'}  {'numOutputRows': '2989157', 'numOutputBytes': '124240869', 'numFiles': '112'}
+  v2  2026-12-01 15:45:25  WRITE    {'mode': 'Append', 'partitionBy': '[]'}  {'numOutputRows': '213951', 'numOutputBytes': '9140655', 'numFiles': '8'}
+  v3  2026-12-02 15:24:22  WRITE    {'mode': 'Overwrite', 'partitionBy': '["tarih"]'}  {'numOutputRows': '2989157', 'numOutputBytes': '124240869', 'numFiles': '112'}
+  v4  2026-12-02 15:27:30  WRITE    {'mode': 'Overwrite', 'partitionBy': '[]', 'predicate': "tarih = '2026-12-01'"}  {'numOutputRows': '213951', 'numRemovedBytes': '0', 'numOutputBytes': '9140655', 'numCopiedRows': '0', 'numFiles': '8', 'numAddedChangeFiles': '0', 'numDeletedRows': '0', 'numRemovedFiles': '0'}
+
+sürüm 3 (eklemeden önce) satır: 2,989,157
+sürüm 4 (ekledikten sonra) satır: 3,203,108
+zaman yolculuğu: versionAsOf=3 ile okunan satır: 2,989,157
+tablodaki tarihler: 2026-11-17 … 2026-12-01 (15 gün)
+
+  OLCUM Z7 | Delta sürüm (eklemeden önce → sonra) | 3 → 4 | sürüm | 1 | replaceWhere ile o günün bölümü = tek commit
+  OLCUM Z7 | satır (önce → sonra) | 2989157 → 3203108 | satır | 1 | yeni gün: 2026-12-01
+  OLCUM Z7 | versionAsOf ile eski sürüm satırı | 2989157 | satır | 1 | versionAsOf=3
