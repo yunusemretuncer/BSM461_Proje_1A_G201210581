@@ -1,0 +1,16 @@
+BSM 461 | Görev 2 | Grup: G201210581 | useme muhammedasker | Öğrenci No: b211210558
+Kafka kesinti deneyi — 11 Aralık 2026
+
+1. Ne gördüm?
+Haber üreticisini saniyede 50 olay hedefiyle çalıştırdım. Başlangıçta “Coordinator load in progress: retrying” uyarısı çıktı. Kesintiden önce tüm bölümlerin offset değerleri arttı. Kafka saat 02:19:15’te durmuştu. Üretici penceresinde 13.500 olay satırından sonra “Disconnected” ve ilk bağlantı kopma kaydından 0,286 saniye sonra “Connection refused” görüldü. Ardından “Name or service not known” hatası çıktı. Üretici kapanmadı ve ekrandaki sayacı artmaya devam etti. 02:20:15’te Kafka’yı yeniden başlatma komutu verildi. Bu 60 saniye, durmanın doğrulanması ile başlatma isteği arasındaki süredir.
+
+2. Neye bakınca gördüm?
+Docker çıktısında kesinti sırasında “Exited (143)”, yeniden başlatma sonrasında “healthy” gördüm. Üreticiyi yeniden başlatmadan haberler konusunun bölüm sonu offsetlerini iki kez okudum.
+Bölüm    İlk okuma    İkinci okuma    Artış
+0        3968         4091            123
+1        9933         10239           306
+2        5128         5300            172
+Toplam artış 601 oldu. Bu, Kafka’nın yeniden kayıt aldığını gösteriyor. Üretici günlüğündeki son sayaç 41.000. Tekil haber kimliklerini uçtan uca karşılaştırmadığım için kayıp veya tekrar sayısı belirlenmedi.
+
+3. Gerçek bir sistemde ne yapardım?
+Tek Kafka düğümüne bağımlılığı azaltmak için üç broker kullanır, haberler konusunun çoğaltma katsayısını 3 ve min.insync.replicas ayarını 2 seçerdim. Üreticide acks=all ile yazmanın onaylanması için yeterli sayıda eşzamanlı kopya bulunmasını şart koşardım. Teslim hatalarını izler ve kaybı ölçmek için üretilen haber kimliklerini Kafka’dan okunan kimliklerle karşılaştırırdım.
