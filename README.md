@@ -24,7 +24,7 @@ Bütün komutlar deponun kökünde çalışır. Windows'ta adımlar PowerShell b
 komutlar aynen kullanılabilir.)
 
 ```powershell
-git clone https://github.com/<kullanıcı>/BSM461_Proje_1A_G201210581.git
+git clone https://github.com/yunusemretuncer/BSM461_Proje_1A_G201210581.git
 cd BSM461_Proje_1A_G201210581
 powershell -ExecutionPolicy Bypass -File .\adim1.ps1   # ~15-25 dk ilk seferde (imaj indirme)
 powershell -ExecutionPolicy Bypass -File .\adim2.ps1   # ~15 dk
